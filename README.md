@@ -72,3 +72,46 @@ Cómo se rompió a propósito:
 1. Rama `prueba-dato-roto`: en la fila 6 del CSV, `No_Show` se cambió de `0` a `abc`.
 2. Push → la acción falló con «No_Show: 1 valores con texto en una columna numérica».
 3. Se borró la rama; `main` sigue en verde.
+
+## Evidencia de validación del contrato de datos
+
+Fecha de verificación: 30 de noviembre de 2026.
+
+Para comprobar que el pipeline detecta modificaciones incorrectas
+en el dataset, se realizó una prueba controlada en la rama
+`prueba-dato-roto-e4`, sin modificar la rama principal.
+
+| Prueba | Commit | Resultado | Duración |
+|---|---|---|---|
+| Validación del dataset original | `30f889f` | Correcto | 39 s |
+| Introducción intencional de texto en No_Show | `06f3323` | Fallo esperado | 39 s |
+| Restauración del dataset original | `cec31f5` | Correcto | 55 s |
+
+### Resultado de la prueba negativa
+
+Se sustituyó un valor numérico de la columna No_Show por
+ERROR_PRUEBA.
+
+El pipeline detectó correctamente:
+
+- Una columna numérica con un valor de texto incorrecto.
+- Un registro inválido.
+- 9,999 registros válidos durante la prueba.
+- Incumplimiento del contrato de datos.
+
+Después de restaurar el archivo original, el pipeline volvió
+a aprobar la validación.
+
+La prueba se realizó en una rama independiente que no fue
+integrada a main.
+
+Historial de ejecuciones:
+https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions
+
+Esta evidencia demuestra que el pipeline detecta datos incorrectos
+y produce un resultado fallido en lugar de aprobarlos silenciosamente.
+
+### Ligas directas de validacion
+
+- Corrida roja: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772
+- Corrida verde: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192
