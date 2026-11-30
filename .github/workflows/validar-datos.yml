@@ -1,0 +1,32 @@
+
+name: Validar datos del tablero
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Validar CSV contra el contrato de datos
+        run: python scripts/validar_datos.py data/AIRLINCOLNDATA2.csv
+
+      - name: Ejecutar pruebas de contrato y calculos
+        run: python -m pytest -q
