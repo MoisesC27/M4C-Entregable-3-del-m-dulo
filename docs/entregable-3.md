@@ -463,3 +463,38 @@ Esta prueba confirma la separación visual de las funciones por perfil. La autor
 
 **Limitación:** la separación visual de los perfiles se complementó con pruebas funcionales que confirmaron el rechazo de modificaciones no autorizadas del umbral mediante `PermissionError`. Sin embargo, estas pruebas verifican una operación específica y no constituyen una auditoría completa de seguridad de la aplicación.
 
+---
+
+## Actualización de jerarquía visual — Entregable 4
+
+Fecha: 30 de noviembre de 2026.
+
+### Relación entre la investigación y las decisiones visuales
+
+A partir de los principios de jerarquía visual documentados
+en la investigación de Gordon (2021), se relacionaron los
+hallazgos con decisiones concretas del dashboard.
+
+| Hallazgo de la investigación | Decisión visual en AIRLINCOLN | Beneficio esperado |
+|---|---|---|
+| El tamaño comunica importancia. | Destacar la recomendación de sobreventa mediante números grandes. | Laura identifica primero la decisión principal. |
+| El contraste dirige la atención. | Diferenciar indicadores principales y secundarios mediante contraste y énfasis. | Facilitar la identificación de resultados relevantes. |
+| La agrupación facilita reconocer relaciones. | Colocar los costos, el riesgo y la recomendación en una misma sección. | Comparar consecuencias de una decisión. |
+| El orden visual establece prioridades. | Organizar las vistas desde resultados principales hasta análisis detallados. | Reducir el esfuerzo necesario para interpretar el dashboard. |
+| La jerarquía debe apoyar el objetivo del usuario. | Diferenciar las vistas de Laura, Armando y Anna según sus responsabilidades. | Evitar presentar información innecesaria para cada decisión. |
+
+### Decisión del equipo
+
+Se conserva la organización centrada en decisiones de negocio,
+en lugar de presentar todas las métricas y gráficas con la
+misma importancia visual.
+
+La efectividad de estas decisiones debe comprobarse mediante
+la observación de la interfaz y pruebas con usuarios.
+
+### Referencia
+
+Gordon, K. (2021). Visual Hierarchy in UX: Definition.
+Nielsen Norman Group.
+https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+
