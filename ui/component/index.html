@@ -411,7 +411,13 @@ const rateCls = (t) => (t < 0.07 ? 's-ok' : t <= 0.12 ? 's-warn' : 's-bad');
 // Umbral de alerta compartido: lo fija Anna y lo usan todas las secciones.
 let THR = D.thr; const THR_REC = D.thr_rec ?? D.thr;
 const riskCls = (p) => (p >= THR ? 's-bad' : p >= Math.min(0.15, THR) ? 's-warn' : 's-ok');
-const riskTxt = (p) => (p >= THR ? 'Riesgo alto' : p >= Math.min(0.15, THR) ? 'Riesgo medio' : 'Riesgo bajo');
+const riskTxt = (p) => (
+  p >= THR
+    ? '✕ Riesgo alto'
+    : p >= Math.min(0.15, THR)
+      ? '! Riesgo medio'
+      : '✓ Riesgo bajo'
+);
 const setS = (el, cls) => { el.classList.remove('s-ok', 's-warn', 's-bad'); if (cls) el.classList.add(cls); };
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $ = (s) => document.querySelector(s);
@@ -626,7 +632,7 @@ draws.contact = () => {
   const td = (t) => Object.assign(document.createElement('td'), { textContent: t });
   const row = (r, withAction) => {
     const tr = document.createElement('tr'); const rs = reasons(r);
-    const pc = document.createElement('td'); const p = document.createElement('span'); p.className = 'pill ' + riskCls(r.p); p.textContent = r.p > 0.99 ? '>99%' : pct0(r.p); pc.appendChild(p);
+    const pc = document.createElement('td'); const p = document.createElement('span'); p.className = 'pill ' + riskCls(r.p); p.textContent = `${r.p > 0.99 ? '>99%' : pct0(r.p)} · ${riskTxt(r.p)}`; pc.appendChild(p);
     const idc = document.createElement('td'); const bt = document.createElement('button'); bt.className = 'pid'; bt.textContent = String(r[0]);
     bt.title = 'Ver ficha del pasajero'; bt.addEventListener('click', () => openPassenger(r)); idc.appendChild(bt);
     tr.append(idc, pc, td(`${rs[0].lab} · ${rs[1].lab}`));

@@ -498,3 +498,46 @@ Gordon, K. (2021). Visual Hierarchy in UX: Definition.
 Nielsen Norman Group.
 https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
 
+
+---
+
+## Validación complementaria de la paleta inclusiva
+
+**Fecha:** 30 de noviembre de 2026.
+
+Se revisó la diferenciación de los estados de riesgo mediante
+la simulación de deficiencias de visión cromática en Chrome DevTools.
+
+| Estado | Indicador textual | Símbolo |
+|---|---|---|
+| Bajo | Riesgo bajo | ✓ |
+| Medio | Riesgo medio | ! |
+| Alto | Riesgo alto | ✕ |
+
+### Pruebas realizadas
+
+| Simulación | Resultado observado |
+|---|---|
+| Protanopía | Los estados se identifican mediante símbolos y texto. |
+| Deuteranopía | Los estados se identifican mediante símbolos y texto. |
+
+Se mantuvo la paleta original, incorporando indicadores no
+cromáticos en las etiquetas de riesgo del componente HTML.
+
+La modificación no altera las probabilidades calculadas ni
+los umbrales del modelo.
+
+### Evidencias
+
+- ui/component/index.html
+- ui/theme.py
+- docs/Evidencias/
+
+### Limitaciones
+
+La simulación permite comprobar la interpretación visual de
+los elementos revisados, pero no sustituye una evaluación
+con usuarios ni una auditoría completa de accesibilidad.
+
+La verificación de contraste WCAG se realiza de manera
+independiente mediante scripts/verificar_contraste.py.
