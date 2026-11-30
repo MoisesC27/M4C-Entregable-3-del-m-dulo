@@ -10,7 +10,7 @@ COLORS = {
     "panel": "#FFFFFF",
     "soft": "#EEF1F5",
     "border": "#DDE2EA",
-    "text": "#17202C",
+    "text": "#FFFFFF",
     "muted": "#5D6878",
     "blue": "#2456A6",
     "blue_soft": "#E3EBF8",
