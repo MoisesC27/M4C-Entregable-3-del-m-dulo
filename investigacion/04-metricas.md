@@ -107,3 +107,52 @@ requieren timestamps de publicaciones efectivas.
 
 Los resultados detallados y las evidencias se encuentran
 en docs/entregable-4.md.
+
+
+---
+
+## Cierre de la investigación
+
+Fecha de actualización: 30 de noviembre de 2026.
+
+La primera publicación de documentación viva se completó
+correctamente mediante GitHub Actions y GitHub Pages.
+
+Resultados al corte:
+
+- 41 ejecuciones registradas.
+- 38 ejecuciones exitosas.
+- 3 ejecuciones fallidas.
+- 7.32% de fallo de ejecuciones.
+- 1 publicación exitosa de documentación.
+- 33 segundos de ejecución del workflow de publicación.
+- 32.5 segundos de recuperación promedio en las dos
+  pruebas negativas controladas.
+
+La tasa de fallo de publicaciones de documentación fue
+0 de 1 ejecuciones observadas.
+
+No fue posible determinar un tiempo válido de commit
+a despliegue debido a una inconsistencia entre los
+timestamps locales y los registrados por GitHub.
+
+La duración del workflow se conserva como una métrica
+alternativa de ejecución, sin confundirla con el lead time.
+
+## Decisiones de mantenimiento
+
+- Ejecutar validaciones antes de considerar estable una versión.
+- Realizar pruebas negativas en ramas independientes.
+- Conservar evidencias directas de los workflows.
+- Registrar cada publicación efectiva y su commit.
+- Sincronizar los relojes de los ambientes de desarrollo.
+- Actualizar las métricas cuando exista nueva evidencia.
+
+## Evidencias
+
+https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46539545549
+
+https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+
+Los resultados de negocio simulados y el análisis completo
+se encuentran en docs/entregable-4.md.

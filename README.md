@@ -157,3 +157,21 @@ python -m mkdocs serve
 ```bash
 python scripts/metricas_producto.py
 ```
+
+## Evidencia de publicación de documentación viva
+
+Fecha: 30 de noviembre de 2026.
+
+- [Sitio de documentación publicado](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/)
+- [Workflow exitoso de publicación](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46539545549)
+- [Documento final del Entregable 4](docs/entregable-4.md)
+
+La primera publicación automatizada se completó en
+33 segundos mediante GitHub Actions.
+
+Al corte de la medición se registraron 41 ejecuciones,
+38 exitosas y 3 fallidas, incluyendo dos pruebas
+negativas intencionales.
+
+El sitio de documentación se actualiza automáticamente
+cuando se publican cambios en la rama main.

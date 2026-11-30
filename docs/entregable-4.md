@@ -409,3 +409,89 @@ La documentación viva facilita consultar el funcionamiento del producto, reprod
 Los resultados simulados constituyen una referencia para apoyar decisiones, pero no deben interpretarse como resultados financieros u operativos reales.
 
 El cierre definitivo requiere comprobar el sitio de documentación, el dashboard publicado y las aportaciones individuales del equipo.
+
+
+---
+
+## Actualización final de métricas y publicación
+
+**Fecha de corte:** 30 de noviembre de 2026.
+
+### Resultados actualizados del pipeline
+
+| Indicador | Resultado |
+|---|---:|
+| Ejecuciones registradas | 41 |
+| Ejecuciones exitosas | 38 |
+| Ejecuciones fallidas | 3 |
+| Fallos intencionales | 2 |
+| Tasa de éxito de ejecuciones | 92.68% |
+| Tasa de fallo de ejecuciones | 7.32% |
+
+Estos resultados actualizan la medición anterior de 38 ejecuciones.
+
+### Cuatro métricas de mantenimiento y despliegue
+
+Ventana de observación: 25 al 30 de noviembre de 2026,
+con corte posterior a la primera publicación de GitHub Pages.
+
+| Métrica | Resultado | Implicación |
+|---|---|---|
+| Frecuencia de despliegue de documentación | 1 publicación exitosa en la ventana de 6 días | El equipo cuenta con un mecanismo automatizado de publicación. |
+| Tiempo commit a despliegue | No determinable por inconsistencia de timestamps. Tiempo de ejecución del workflow: 33 segundos. | Se requiere sincronizar los relojes para medir correctamente el tiempo de entrega. |
+| Tasa de fallo de ejecuciones | 7.32% (3 de 41) | Los controles detectan errores. Dos fallos fueron provocados intencionalmente. |
+| Tiempo de restauración de pruebas controladas | 32.5 segundos en promedio | Los controles permiten comprobar rápidamente la recuperación de datos y contraste. |
+
+La tasa de fallo del workflow de publicación de documentación
+fue de 0 de 1 ejecuciones observadas.
+
+Este resultado tiene una muestra insuficiente para establecer
+la confiabilidad futura del sistema.
+
+### Evidencia de publicación efectiva
+
+- Commit: bd8da3c.
+- Inicio del workflow: 30/11/2026, 17:46:20.
+- Finalización del workflow: 30/11/2026, 17:46:53.
+- Duración: 33 segundos.
+- Resultado: exitoso.
+- Zona horaria: America/Mexico_City.
+
+Corrida de publicación:
+
+https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46539545549
+
+Sitio publicado y abierto correctamente:
+
+https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+
+### Limitaciones de la medición
+
+La hora del commit reportada por Git fue 17:47:07,
+posterior por 14 segundos a la finalización registrada
+por GitHub Actions.
+
+Por esta inconsistencia no se utiliza dicha diferencia
+como tiempo válido de commit a despliegue.
+
+Las métricas de GitHub Pages corresponden a la publicación
+de documentación y no certifican los tiempos de despliegue
+de Streamlit Cloud.
+
+Las recuperaciones de 59 y 6 segundos corresponden a pruebas
+controladas y no a incidentes reales de producción.
+
+### Resultado del cierre técnico
+
+La documentación viva fue construida y publicada exitosamente.
+
+Los tres workflows correspondientes al commit bd8da3c
+obtuvieron resultados satisfactorios:
+
+- Validar datos del tablero.
+- Verificar contraste WCAG.
+- Publicar documentación viva.
+
+La publicación permite consultar los objetivos, contratos,
+investigaciones, métricas y evidencias del producto desde
+un sitio web independiente de Streamlit.
