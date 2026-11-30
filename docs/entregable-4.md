@@ -1,0 +1,411 @@
+
+https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536483666
+
+# Entregable 4 — AIRLINCOLN No-Show
+
+**Equipo:** 4  
+**Fecha:** 30 de noviembre de 2026  
+**Producto:** Dashboard de inteligencia de No-Show  
+**Dataset:** AIRLINCOLNDATA2  
+
+**Aplicación publicada:** https://airlincoln-entregable3.streamlit.app/
+
+## 1. Métricas del producto frente a la línea base
+
+### 1.1 Objetivo del producto
+
+AIRLINCOLN busca apoyar las decisiones de planificación de capacidad, reducir el costo esperado de los asientos vacíos y controlar el riesgo asociado con la sobreventa de vuelos.
+
+El dashboard permite comparar escenarios, priorizar acciones preventivas y evaluar la calidad de los datos y de los modelos de clasificación.
+
+### 1.2 Línea base histórica
+
+La medición se realizó sobre data/AIRLINCOLNDATA2.csv.
+
+| Indicador | Resultado |
+|---|---:|
+| Registros históricos | 10,000 |
+| Clientes únicos | 9,994 |
+| Registros con No-Show | 998 |
+| Registros con asistencia | 9,002 |
+| Tasa histórica de No-Show | 9.98% |
+| Tasa histórica de asistencia | 90.02% |
+
+Fórmula:
+
+Tasa de No-Show = 998 / 10,000 × 100 = 9.98%.
+
+El periodo operativo original de los registros no se encuentra identificado con suficiente precisión para atribuir estos resultados a un mes específico.
+
+La fecha de medición corresponde al 30 de noviembre de 2026.
+
+### 1.3 Evaluación mediante simulación
+
+Se estableció un escenario de referencia utilizando la tasa histórica global y las fórmulas Beta-binomial implementadas en core/overbooking.py.
+
+| Parámetro | Valor |
+|---|---:|
+| Probabilidad de No-Show | 9.98% |
+| Tamaño de referencia | 10,000 registros |
+| Capacidad | 180 asientos |
+| Costo estimado por asiento vacío | $2,500 MXN |
+| Costo estimado por negar abordaje | $9,000 MXN |
+| Probabilidad máxima de negar abordaje | 10% |
+
+Los costos corresponden a supuestos del ejercicio académico.
+
+El escenario utiliza una tasa global histórica, no una probabilidad individual ni la tasa específica de un vuelo real.
+
+### 1.4 Resultados del escenario
+
+| Indicador | Sin sobreventa | Sobreventa recomendada |
+|---|---:|---:|
+| Boletos vendidos | 180 | 194 |
+| Boletos adicionales | 0 | 14 |
+| Asientos vacíos esperados | 17.964 | 5.529 |
+| Asientos vacíos por cada 100 | 9.98 | 3.07 |
+| Pasajeros sin asiento esperados | 0 | 0.167 |
+| Probabilidad de negar al menos un abordaje | 0% | 7.66% |
+| Costo esperado | $44,910.00 | $15,327.37 |
+
+### 1.5 Evaluación de las metas
+
+| Indicador | Meta propuesta | Resultado simulado | Evaluación |
+|---|---:|---:|---|
+| Reducción relativa de asientos vacíos | 20% | 69.22% | Cumple en simulación |
+| Asientos vacíos por cada 100 | Máximo 7.984 | 3.07 | Cumple en simulación |
+| Probabilidad de negar abordaje | Máximo 10% | 7.66% | Cumple en simulación |
+
+Ahorro esperado por escenario:
+
+$44,910.00 - $15,327.37 = $29,582.63 MXN.
+
+La recomendación para el escenario de referencia consiste en vender 14 boletos adicionales.
+
+Estos resultados no representan ahorros reales obtenidos por una aerolínea. Son resultados de una simulación bajo condiciones específicas.
+
+### 1.6 Métricas de las alertas
+
+Las metas propuestas para las alertas son:
+
+- Recall mayor o igual a 60%.
+- Precision mayor o igual a 55%.
+- Umbral operativo recomendado de 0.80.
+
+Su cumplimiento debe evaluarse sobre el conjunto de prueba mediante los resultados de core/model.py.
+
+No se declara que estas metas se hayan alcanzado sin contar con la medición correspondiente.
+
+### 1.7 Implicación para el negocio
+
+Laura puede comparar el costo esperado de diferentes estrategias de sobreventa.
+
+Armando puede priorizar acciones preventivas según el riesgo de No-Show.
+
+Anna puede revisar la calidad del dato, evaluar el desempeño del modelo y modificar el umbral autorizado.
+
+La reducción real de asientos vacíos deberá comprobarse posteriormente mediante información operativa de vuelos.
+
+## 2. Métricas del pipeline y mantenimiento
+
+### 2.1 Ventana de análisis
+
+Periodo: del 25 al 30 de noviembre de 2026.
+
+Zona horaria: America/Mexico_City.
+
+Fuente: historial de GitHub Actions recuperado el 30 de noviembre de 2026.
+
+Repositorio:
+
+https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions
+
+### 2.2 Resultados de integración continua
+
+| Indicador | Resultado |
+|---|---:|
+| Ejecuciones registradas | 38 |
+| Ejecuciones exitosas | 35 |
+| Ejecuciones fallidas | 3 |
+| Fallos intencionales controlados | 2 |
+| Tasa de éxito de CI | 92.11% |
+| Tasa de fallo de CI | 7.89% |
+
+Los fallos intencionales corresponden a una prueba del contrato de datos y a una prueba del contraste WCAG.
+
+El tercer fallo corresponde a una ejecución anterior del workflow de contraste.
+
+### 2.3 Cuatro métricas del pipeline
+
+| Métrica | Resultado o estado | Interpretación |
+|---|---|---|
+| Frecuencia de despliegue | Pendiente de confirmar publicaciones reales | Las corridas verdes de CI no equivalen automáticamente a despliegues. |
+| Tiempo commit a despliegue | No determinado con evidencia suficiente | Se requiere la hora de publicación real y la del commit. |
+| Tasa de fallo de CI | 7.89% | Incluye dos pruebas negativas intencionales. No representa la tasa de fallo de producción. |
+| Tiempo de restauración en pruebas controladas | 59 segundos para datos y 6 segundos para contraste | Mide la recuperación observada de los workflows, no una interrupción de producción. |
+
+### 2.4 Tiempo de restauración
+
+Se utilizaron los timestamps de actualización final de las ejecuciones fallidas y exitosas registrados por GitHub Actions.
+
+Contrato de datos:
+
+- Fallo: 30 de noviembre, 17:09:57.
+- Recuperación: 30 de noviembre, 17:10:56.
+- Diferencia: 59 segundos.
+
+Contraste:
+
+- Fallo: 30 de noviembre, 17:25:56.
+- Recuperación: 30 de noviembre, 17:26:02.
+- Diferencia: 6 segundos.
+
+Tiempo promedio de recuperación de estas dos pruebas:
+
+(59 + 6) / 2 = 32.5 segundos.
+
+Estos tiempos corresponden a pruebas controladas en ramas independientes.
+
+### 2.5 Evidencias directas
+
+| Validación | Resultado | Evidencia |
+|---|---|---|
+| Contrato de datos incorrecto | Fallo esperado | [Corrida roja](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772) |
+| Contrato de datos restaurado | Correcto | [Corrida verde](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192) |
+| Contraste incorrecto | Fallo esperado | [Corrida roja](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536530252) |
+| Contraste restaurado | Correcto | [Corrida verde](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536543479) |
+| Validación de main | Correcto | [GitHub Actions](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536483666) |
+| Contraste de main | Correcto | [GitHub Actions](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536483494) |
+
+### 2.6 Interpretación y mantenimiento
+
+Los resultados muestran que los controles automatizados pueden detectar errores de datos y contraste antes de aceptar una versión como válida.
+
+Las pruebas negativas se realizaron en ramas independientes y no se integraron a main.
+
+Para mejorar el mantenimiento se propone registrar cada publicación efectiva del dashboard, su commit asociado y sus timestamps.
+
+La frecuencia de despliegue, el tiempo de entrega y los fallos de producción deberán actualizarse cuando exista evidencia suficiente de publicación real.
+
+## 3. Design Thinking: evolución del mockup al producto
+
+### 3.1 Empatizar
+
+Se identificaron tres perfiles de usuario:
+
+- Laura: planificación y sobreventa.
+- Armando: experiencia del pasajero.
+- Anna: operación y calidad.
+
+Cada perfil necesita información diferente para tomar decisiones relacionadas con las ausencias.
+
+### 3.2 Definir
+
+Se establecieron tres preguntas principales:
+
+- ¿Cuántos boletos adicionales conviene vender?
+- ¿Qué pasajeros o segmentos deben atenderse primero?
+- ¿Es suficientemente confiable el dato y el modelo para utilizar sus resultados?
+
+### 3.3 Idear
+
+Se plantearon indicadores, gráficas comparativas, simuladores, controles interactivos y estados de alerta.
+
+Las alternativas visuales se evaluaron según su utilidad para cada decisión, no únicamente por su apariencia.
+
+### 3.4 Prototipar y construir
+
+| Elemento | Evolución respecto al diseño inicial | Decisión que facilita |
+|---|---|---|
+| Indicadores principales | Mayor jerarquía de la recomendación | Identificar la estrategia sugerida |
+| Gráficas | Preguntas de negocio explícitas | Interpretar cada visualización |
+| Simulador | Comparación de costos y riesgo | Elegir boletos adicionales |
+| Tabla declarada | Orden, procedencia y tipos de datos | Comparar escenarios |
+| Calidad de datos | Validación visible y automatizada | Aceptar o bloquear información |
+| Estados de riesgo | Símbolos y etiquetas textuales | Identificar alertas sin depender del color |
+| Permisos | Diferenciación de perfiles | Proteger operaciones sensibles |
+| Estado vacío | Mensaje y detención de ejecución | Evitar resultados sin datos |
+
+### 3.5 Probar
+
+Durante el desarrollo se realizaron revisiones de código, pruebas locales y validaciones mediante GitHub Actions.
+
+Resultados técnicos:
+
+- 26 pruebas automatizadas aprobadas.
+- 40 combinaciones de contraste configuradas aprobadas.
+- 10,000 registros válidos.
+- Pruebas negativas de contrato, contraste y permisos.
+
+Las pruebas técnicas no sustituyen una evaluación formal de usabilidad con usuarios.
+
+### 3.6 Aprendizajes
+
+El producto evolucionó de una presentación de indicadores a una herramienta orientada a decisiones.
+
+La retroalimentación permitió incorporar explicaciones de negocio, restricciones de acceso, controles de calidad y mecanismos de verificación.
+
+La trazabilidad de estos cambios se conserva en el historial de commits, los documentos de los entregables y las evidencias del repositorio.
+
+## 4. Análisis del registro de prompts por etapa del SDLC
+
+El desarrollo utilizó inteligencia artificial como herramienta de apoyo bajo un proceso de revisión humana.
+
+| Etapa del registro | Uso de IA | Validación humana |
+|---|---|---|
+| Planeación | Definir actividades y organizar requisitos | Revisar alcance y objetivos |
+| Diseño | Proponer gráficas y jerarquía | Seleccionar elementos útiles |
+| Diseño técnico | Proponer estructura y contratos | Revisar compatibilidad |
+| Implementación | Apoyar cambios de código | Ejecutar la aplicación |
+| Pruebas | Proponer casos positivos y negativos | Ejecutar pytest y workflows |
+| Revisión | Identificar errores y omisiones | Comparar contra la rúbrica |
+| Documentación | Estructurar explicaciones y evidencias | Verificar datos y referencias |
+| Incidentes | Proponer diagnóstico y restauración | Comprobar recuperación |
+| Datos y analítica | Apoyar métricas y simulaciones | Validar cálculos y supuestos |
+
+### 4.1 Análisis cualitativo
+
+Durante las primeras etapas, la IA se utilizó principalmente para estructurar el producto y proponer visualizaciones.
+
+Posteriormente se utilizó para revisar contratos, implementar pruebas y solucionar errores.
+
+En el cierre se orientó a la recuperación de evidencias, mantenimiento, documentación viva y cálculo de métricas.
+
+El equipo conserva la responsabilidad de revisar el contenido y comprobar que las recomendaciones sean compatibles con el proyecto.
+
+### 4.2 Limitaciones
+
+Los registros B1, B2, B3 y B4 contienen fragmentos literales y reconstrucciones identificadas como tales.
+
+No se presenta un conteo completo de prompts históricos porque no existe una transcripción íntegra de todas las conversaciones.
+
+### 4.3 Evidencias
+
+- prompts/B1.md
+- prompts/B2.md
+- prompts/B3.md
+- prompts/B4.md
+- contrato-prompt.md
+- investigacion/00-sdlc-genai.md
+
+## 5. Guía de calificación y evidencias
+
+### Entregable 1 — Planeación y diseño
+
+| Criterio | Evidencia |
+|---|---|
+| URL publicada | README.md |
+| Objetivo cuantitativo | negocio.md |
+| Contrato del prompt | contrato-prompt.md |
+| Preguntas y fichas visuales | graficas.md |
+| Cierre de retroalimentación | docs/cierre-observaciones.md |
+| Registro de IA | prompts/B1.md |
+
+### Entregable 2 — Datos e integración continua
+
+| Criterio | Evidencia |
+|---|---|
+| Investigación SDLC | investigacion/00-sdlc-genai.md |
+| Contrato de datos | contrato-datos.md |
+| Validación de tipos | core/contract.py |
+| Validación visible | app.py |
+| Tabla declarada y procedencia | core/flight_table.py y app.py |
+| Pipeline automatizado | .github/workflows/validar-datos.yml |
+| Prueba roja y verde | README.md y sección 2.5 |
+| Ideas individuales | ideas/ |
+| Registro de IA | prompts/B2.md |
+
+La autoría y los compromisos individuales deben comprobarse mediante aportaciones auténticas de cada integrante.
+
+### Entregable 3 — Diseño y accesibilidad
+
+| Criterio | Evidencia |
+|---|---|
+| Pregunta por visualización | graficas.md y ui/component/index.html |
+| Contraste WCAG | scripts/verificar_contraste.py |
+| Automatización de contraste | .github/workflows/contraste.yml |
+| Jerarquía visual | docs/entregable-3.md |
+| Paleta inclusiva | ui/theme.py y ui/component/index.html |
+| Estado vacío | app.py |
+| Controles interactivos | ui/component/index.html |
+| Matriz de acceso | acceso.md |
+| Pruebas de permisos | tests/test_permissions.py |
+| Registro de IA | prompts/B3.md |
+
+### Entregable 4 — Métricas y mantenimiento
+
+| Criterio | Evidencia |
+|---|---|
+| Métricas de producto | Sección 1 de este documento |
+| Métricas del pipeline | Sección 2 de este documento |
+| Design Thinking | Sección 3 de este documento |
+| Análisis de prompts | Sección 4 de este documento |
+| Guía de calificación | Sección 5 de este documento |
+| Documentación viva | Sección 6 de este documento |
+| Investigación de métricas | investigacion/04-metricas.md |
+| Registro de IA | prompts/B4.md |
+| Generador de documentación | scripts/generar_docs.py |
+| Configuración MkDocs | mkdocs.yml |
+| Publicación automatizada | .github/workflows/documentacion.yml |
+
+### Verificación de criterios binarios
+
+| Criterio | Evidencia técnica | Comprobación final |
+|---|---|---|
+| URL accesible sin sesión | README.md | Probar en incógnito y otra computadora |
+| Tipos numéricos correctos | Contrato y validación | Comprobar en aplicación publicada |
+| Tabla declarada | column_order y hide_index | Comprobar orden y procedencia |
+| Pregunta por gráfica | Fichas y títulos | Revisar gráficas publicadas |
+| Contraste WCAG | Corridas roja y verde | Confirmar versión final |
+| Estado vacío | st.stop() | Probar sin seleccionar archivo |
+| Cumplimiento simultáneo | Versión final en main | Ejecutar revisión conjunta |
+
+## 6. Documentación viva y publicación
+
+### 6.1 Sitio de documentación
+
+https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+
+Esta es la URL configurada para el sitio. Su disponibilidad debe comprobarse después de ejecutar el workflow de publicación.
+
+### 6.2 Arquitectura
+
+El sistema de documentación utiliza:
+
+- Markdown como fuente.
+- Python para generar la estructura documental.
+- MkDocs para construir el sitio estático.
+- GitHub Actions para automatizar la construcción.
+- GitHub Pages para publicar la documentación.
+
+### 6.3 Flujo de actualización
+
+1. Se modifica un documento del repositorio.
+2. Se registra un commit en main.
+3. GitHub Actions ejecuta el generador.
+4. MkDocs construye el sitio.
+5. GitHub Pages publica la versión generada.
+6. Se verifica la disponibilidad del sitio.
+
+### 6.4 Protección de información
+
+La generación utiliza una lista explícita de documentos autorizados.
+
+No se incorporan automáticamente datasets, entornos virtuales, archivos de configuración privada ni secretos.
+
+Los documentos y evidencias seleccionados deben revisarse antes de publicarse para evitar información sensible.
+
+### 6.5 Conclusión
+
+AIRLINCOLN integra análisis de datos, modelos de clasificación, simulación de sobreventa, accesibilidad y mecanismos de integración continua en un producto orientado a decisiones de negocio.
+
+La recuperación de los entregables anteriores permitió fortalecer la trazabilidad del proyecto y establecer una línea base cuantitativa.
+
+Las pruebas automatizadas y las pruebas negativas aportan evidencia de que los controles técnicos detectan errores específicos.
+
+La documentación viva facilita consultar el funcionamiento del producto, reproducir sus validaciones y mantener actualizadas las evidencias.
+
+Los resultados simulados constituyen una referencia para apoyar decisiones, pero no deben interpretarse como resultados financieros u operativos reales.
+
+El cierre definitivo requiere comprobar el sitio de documentación, el dashboard publicado y las aportaciones individuales del equipo.

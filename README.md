@@ -115,3 +115,45 @@ y produce un resultado fallido en lugar de aprobarlos silenciosamente.
 
 - Corrida roja: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772
 - Corrida verde: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192
+
+
+## Documentación viva — Entregable 4
+
+Sitio de documentación:
+
+https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+
+La documentación se genera automáticamente mediante
+MkDocs y GitHub Actions a partir de los archivos del
+repositorio.
+
+### Recursos del proyecto
+
+- [Entregable 4](docs/entregable-4.md)
+- [Objetivo de negocio](negocio.md)
+- [Contrato de datos](contrato-datos.md)
+- [Fichas de visualizaciones](graficas.md)
+- [Control de acceso](acceso.md)
+- [Investigación de métricas](investigacion/04-metricas.md)
+- [Registro de prompts B4](prompts/B4.md)
+
+### Evidencias de contraste WCAG
+
+- [Corrida roja intencional](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536530252)
+- [Corrida verde de restauración](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536543479)
+- [Validación de la rama principal](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536483494)
+
+### Generar documentación localmente
+
+```bash
+python -m pip install mkdocs mkdocs-material
+python scripts/generar_docs.py
+python -m mkdocs build
+python -m mkdocs serve
+```
+
+### Reproducir métricas de producto
+
+```bash
+python scripts/metricas_producto.py
+```

@@ -28,3 +28,82 @@ Usar la ventana del 10 al 30 de noviembre de 2026 **solo si coincide con el hist
 **Implicación:** PENDIENTE: vincular cada número con una decisión concreta.
 
 **Limitaciones:** una prueba verde no certifica todas las combinaciones posibles de la interfaz y los tiempos de GitHub Actions no son necesariamente tiempos de despliegue.
+
+
+---
+
+## Resultados de la investigación aplicada
+
+Fecha: 30 de noviembre de 2026.
+
+### Métricas del producto
+
+La línea base histórica de No-Show corresponde al 9.98%,
+calculada sobre 10,000 registros del dataset AIRLINCOLNDATA2.
+
+El escenario de referencia utiliza 180 asientos, un costo
+estimado de $2,500 MXN por asiento vacío y $9,000 MXN por
+negación de abordaje.
+
+| Indicador | Resultado simulado |
+|---|---:|
+| Boletos adicionales recomendados | 14 |
+| Reducción de asientos vacíos | 69.22% |
+| Probabilidad de negar abordaje | 7.66% |
+| Costo esperado sin sobreventa | $44,910.00 |
+| Costo esperado con sobreventa | $15,327.37 |
+| Ahorro esperado | $29,582.63 |
+
+La simulación cumple las metas propuestas de reducción
+de asientos vacíos y tolerancia máxima al riesgo.
+
+Estos resultados son estimaciones del simulador, no
+resultados financieros reales.
+
+Reproducción:
+
+python scripts/metricas_producto.py
+
+### Métricas de integración continua
+
+Ventana: 25 al 30 de noviembre de 2026.
+
+Fuente: historial de GitHub Actions.
+
+| Indicador | Resultado |
+|---|---:|
+| Ejecuciones totales | 38 |
+| Ejecuciones exitosas | 35 |
+| Ejecuciones fallidas | 3 |
+| Tasa de fallo de CI | 7.89% |
+| Fallos intencionales | 2 |
+| Recuperación del contrato de datos | 59 segundos |
+| Recuperación del contraste | 6 segundos |
+| Recuperación promedio de pruebas controladas | 32.5 segundos |
+
+### Implicaciones
+
+La simulación permite comparar estrategias de sobreventa
+antes de aplicar una decisión operativa.
+
+Las pruebas automatizadas permiten detectar errores de
+datos, accesibilidad y autorización.
+
+La existencia de pruebas negativas demuestra que los
+controles pueden rechazar configuraciones incorrectas.
+
+Las métricas de despliegue se complementarán con la
+evidencia de publicación efectiva de GitHub Pages.
+
+### Limitaciones
+
+Las corridas de CI no equivalen a despliegues de producción.
+
+Los fallos intencionales no representan incidentes reales
+de la aerolínea.
+
+La frecuencia de publicación y el tiempo commit a despliegue
+requieren timestamps de publicaciones efectivas.
+
+Los resultados detallados y las evidencias se encuentran
+en docs/entregable-4.md.

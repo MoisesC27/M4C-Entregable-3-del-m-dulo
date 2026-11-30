@@ -1,0 +1,72 @@
+
+from pathlib import Path
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DESTINO = ROOT / "docs_site"
+
+DESTINO.mkdir(exist_ok=True)
+
+archivos = [
+    "negocio.md",
+    "contrato-prompt.md",
+    "contrato-datos.md",
+    "graficas.md",
+    "acceso.md",
+    "docs/cierre-observaciones.md",
+    "docs/entregable-3.md",
+    "docs/entregable-4.md",
+    "investigacion/00-sdlc-genai.md",
+    "investigacion/01-jerarquia.md",
+    "investigacion/03-acceso-y-accesibilidad.md",
+    "investigacion/04-metricas.md",
+]
+
+for nombre in archivos:
+    origen = ROOT / nombre
+
+    if not origen.is_file():
+        raise FileNotFoundError(
+            f"Falta el documento: {nombre}"
+        )
+
+    shutil.copy2(origen, DESTINO / origen.name)
+    print(f"Documento actualizado: {origen.name}")
+
+inicio = """# AIRLINCOLN
+
+## Inteligencia de No-Show
+
+Documentacion tecnica y funcional del Equipo 4.
+
+El proyecto utiliza analitica de datos y modelos de
+aprendizaje automatico para apoyar decisiones relacionadas
+con las ausencias de pasajeros y la sobreventa de vuelos.
+
+## Recursos
+
+- [Dashboard Streamlit](https://airlincoln-entregable3.streamlit.app/)
+- [Repositorio GitHub](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo)
+- [GitHub Actions](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions)
+
+## Contenido
+
+- Objetivos y linea base del negocio.
+- Contrato y calidad de datos.
+- Fichas de visualizaciones.
+- Accesibilidad y control de acceso.
+- Evidencias de desarrollo y pruebas.
+- Metricas y mantenimiento.
+
+## Actualizacion automatica
+
+Este sitio se genera desde los documentos del repositorio
+mediante GitHub Actions y MkDocs.
+"""
+
+(DESTINO / "index.md").write_text(
+    inicio,
+    encoding="utf-8"
+)
+
+print("Documentacion generada correctamente.")

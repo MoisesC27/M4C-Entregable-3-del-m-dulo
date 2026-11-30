@@ -1,0 +1,45 @@
+
+site_name: AIRLINCOLN - Documentacion tecnica
+site_description: Dashboard de inteligencia de No-Show
+site_author: Equipo 4
+site_url: https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+
+repo_url: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo
+repo_name: AIRLINCOLN
+
+docs_dir: docs_site
+site_dir: site
+
+theme:
+  name: material
+  language: es
+  palette:
+    primary: blue grey
+    accent: blue
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+
+nav:
+  - Inicio: index.md
+  - Objetivo de negocio: negocio.md
+  - Contrato del prompt: contrato-prompt.md
+  - Contrato de datos: contrato-datos.md
+  - Visualizaciones: graficas.md
+  - Control de acceso: acceso.md
+  - Entregables:
+      - Cierre de observaciones: cierre-observaciones.md
+      - Entregable 3: entregable-3.md
+      - Entregable 4: entregable-4.md
+  - Investigacion:
+      - SDLC: 00-sdlc-genai.md
+      - Jerarquia visual: 01-jerarquia.md
+      - Accesibilidad: 03-acceso-y-accesibilidad.md
+      - Metricas: 04-metricas.md
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
