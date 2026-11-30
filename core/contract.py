@@ -202,7 +202,7 @@ def _check_optional(raw, clean, vuelos, report_rows, problems) -> pd.Series:
         s = s.mask(s.str.lower().isin(MISSING_TOKENS) | s.isna())
         dt = pd.to_datetime(s.str[:10], format="%Y-%m-%d", errors="coerce")
         bad = s.notna() & dt.isna()
-        wd = (dt.dt.weekday + 1).astype("Float64")
+        wd = (dt.dt.day_of_week + 1).astype("Float64")
         incoh = dt.notna() & clean["Departure_Day"].notna() & (wd != clean["Departure_Day"]).fillna(False)
         incoh = incoh.fillna(False).astype(bool)
         if bad.any():

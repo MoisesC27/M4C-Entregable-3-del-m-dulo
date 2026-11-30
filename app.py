@@ -245,10 +245,10 @@ def dashboard() -> None:
             st.toast(f"Umbral de alerta guardado: {new:.0%}. Ya se aplica para Laura, Armando y Anna.")
             st.rerun()
 
-    # Tabla de tipos de vuelo (actividad 5) desactivada a petición del equipo.
-    # Para mostrarla en la sección de Laura, quitar el comentario de las dos líneas siguientes:
-    # if ss.user["usuario"] == "laura":
-    #     flight_table_section(ctx)
+    # Tabla declarada del Entregable 2.
+    # Disponible únicamente para el perfil de Laura.
+    if ss.user["usuario"] == "laura":
+        flight_table_section(ctx)
 
 
 # ---------------------------------------------------------------- Tabla de Laura (actividad 5)
