@@ -156,3 +156,62 @@ https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
 
 Los resultados de negocio simulados y el análisis completo
 se encuentran en docs/entregable-4.md.
+
+
+## Cierre de métricas del pipeline
+
+Fecha: 30 de noviembre de 2026.
+
+### Tiempo de recuperación
+
+| Prueba controlada | Tiempo de recuperación |
+|---|---:|
+| Incumplimiento del contrato de datos | 59 segundos |
+| Incumplimiento de contraste WCAG | 6 segundos |
+| Promedio | 32.5 segundos |
+
+El tiempo se calculó desde la finalización de la ejecución
+fallida hasta la finalización de la ejecución exitosa
+posterior a la restauración.
+
+### Evidencias
+
+- [Fallo de datos](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772)
+- [Restauración de datos](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192)
+- [Fallo de contraste](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536530252)
+- [Restauración de contraste](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536543479)
+
+### Publicación de documentación viva
+
+Se registraron ocho publicaciones exitosas, con las
+siguientes duraciones en segundos:
+
+33, 36, 36, 37, 34, 34, 42 y 45.
+
+Tiempo promedio: 37.13 segundos.
+
+### Limitaciones
+
+Los tiempos de recuperación corresponden a pruebas
+controladas de integración continua y no a incidentes
+reales de producción.
+
+La duración del workflow de documentación no equivale
+al tiempo entre commit y despliegue de Streamlit.
+
+Los indicadores se utilizan para evaluar el mantenimiento,
+la automatización y la capacidad de detectar errores.
+
+
+## Análisis de la medición
+
+Los resultados numéricos del producto se obtuvieron mediante
+scripts/metricas_producto.py y las métricas del pipeline
+mediante el historial de GitHub Actions.
+
+Las métricas permiten evaluar las estrategias de sobreventa,
+la estabilidad del producto y la capacidad de recuperación
+ante errores controlados.
+
+Los resultados y sus limitaciones se presentan en los
+apartados siguientes.
