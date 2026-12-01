@@ -248,6 +248,47 @@ La retroalimentación permitió incorporar explicaciones de negocio, restriccion
 
 La trazabilidad de estos cambios se conserva en el historial de commits, los documentos de los entregables y las evidencias del repositorio.
 
+### 3.7 Trazabilidad de las decisiones de diseño
+
+La evolución de AIRLINCOLN se documenta mediante las observaciones
+recibidas durante el desarrollo, los archivos del repositorio,
+las pruebas automatizadas y el historial de modificaciones.
+
+| Fecha | Observación o necesidad | Decisión aplicada | Evidencia |
+|---|---|---|---|
+| 21/10/2026 | Presentación del diseño inicial | Organizar el producto según las decisiones de Laura, Armando y Anna | Presentación original del equipo |
+| 28/10/2026 | Retroalimentación de la exposición | Especificar la frecuencia de vigilancia de Anna y justificar las visualizaciones | `docs/cierre-observaciones.md` |
+| 25/11/2026 | Integración de la versión funcional | Consolidar los componentes interactivos y documentar el producto | Commit `ac5d7cf` |
+| 30/11/2026 | Necesidad de comprobar la calidad de los datos | Restaurar las validaciones y las pruebas negativas del pipeline | Commit `4b9695b` |
+| 30/11/2026 | Necesidad de identificar la procedencia de los resultados | Corregir la tabla declarada y sus encabezados | Commit `30f889f` |
+| 30/11/2026 | Diferenciación de responsabilidades | Incorporar pruebas automatizadas de permisos | Commit `77bf21f` |
+| 30/11/2026 | Sostenibilidad del producto | Automatizar la documentación y documentar métricas | Commit `bd8da3c` |
+| 30/11/2026 | Control del riesgo operativo | Limitar el riesgo de negar abordaje al 10% y optimizar las alertas | Commit `25d7ee2` |
+| 30/11/2026 | Mantenimiento de la identidad visual | Centralizar la paleta de colores y verificar su sincronización | Commits `e917eaa` y `6ff9110` |
+
+### 3.8 Comparación del diseño inicial con el producto final
+
+| Elemento | Diseño inicial o necesidad identificada | Producto final | Justificación |
+|---|---|---|---|
+| Laura | Análisis de sobreventa | Simulador interactivo con costos y restricción de riesgo | Facilitar una recomendación operativa cuantificable |
+| Armando | Identificación de pasajeros de riesgo | Priorización de alertas y acciones preventivas | Convertir las predicciones en decisiones |
+| Anna | Supervisión de calidad | Evaluación de modelos, datos y umbral de alertas | Establecer condiciones de confiabilidad |
+| Visualizaciones | Representaciones conceptuales | Gráficas funcionales relacionadas con decisiones | Facilitar la interpretación |
+| Accesibilidad | Identidad visual propuesta | Colores verificados, símbolos y etiquetas | Evitar depender exclusivamente del color |
+| Calidad de datos | Requisitos del diseño | Contrato de datos y validaciones automatizadas | Evitar resultados incorrectos |
+| Mantenimiento | Producto conceptual | Documentación viva y pruebas automatizadas | Facilitar la continuidad del desarrollo |
+
+### Conclusión de la evolución
+
+El producto final conserva el objetivo original, pero incorpora
+controles, validaciones y restricciones que permiten utilizar
+los resultados de forma más consistente.
+
+Las modificaciones responden a necesidades identificadas durante
+el desarrollo y a la retroalimentación recibida, no solamente
+a preferencias visuales.
+
+
 ## 4. Análisis del registro de prompts por etapa del SDLC
 
 El desarrollo utilizó inteligencia artificial como herramienta de apoyo bajo un proceso de revisión humana.
@@ -689,3 +730,13 @@ no a resultados operativos reales.
 ### Evidencia visual
 
 ![Sobreventa con riesgo controlado](Evidencias/sobreventa-riesgo-controlado.png)
+
+### Evidencia original del diseño
+
+[Presentación original del 21 de octubre](Evidencias/mockup-original-octubre.pdf)
+### Evidencia del historial de prompts
+
+El historial verificable de incorporación y modificación
+de los registros se encuentra en:
+
+[Historial de prompts](trazabilidad-prompts.md).

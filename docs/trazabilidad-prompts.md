@@ -1,0 +1,67 @@
+﻿# Trazabilidad del registro de prompts
+
+Fecha de consulta: 2026-11-30 19:48:08
+
+Historial obtenido directamente del repositorio Git.
+
+## prompts/contrato-prompts.md
+
+```text
+d5b51dd | 2026-11-30 17:00:42 -0600 | Completar documentacion del Entregable 1 y linea base cuantitativa
+```
+
+## prompts/B1.md
+
+```text
+d5b51dd | 2026-11-30 17:00:42 -0600 | Completar documentacion del Entregable 1 y linea base cuantitativa
+```
+
+## prompts/B2.md
+
+```text
+88cecef | 2026-11-30 17:15:24 -0600 | Documentar evidencias roja y verde del contrato de datos
+ac5d7cf | 2026-11-25 17:03:47 -0600 | Agregar proyecto AIRLINCOLN entregable 3
+```
+
+## prompts/B3.md
+
+```text
+ca969a0 | 2026-11-30 17:26:20 -0600 | Mejorar paleta inclusiva y cerrar observaciones del Entregable 3
+ce045c4 | 2026-11-25 20:25:06 -0600 | Completar registro de prompts y evidencias de IA del Entregable 3
+21f878a | 2026-11-25 18:19:11 -0600 | Completar documentacion e investigacion del entregable 3
+```
+
+## prompts/B4.md
+
+```text
+bd8da3c | 2026-11-30 17:47:07 -0600 | Completar Entregable 4 con metricas y documentacion viva automatizada
+```
+
+
+## Organización de los registros
+
+Los registros de interacción con inteligencia artificial
+se encuentran organizados por entregable:
+
+- `prompts/B1.md`: planeación, diseño e implementación inicial.
+- `prompts/B2.md`: calidad de datos y validaciones.
+- `prompts/B3.md`: diseño, accesibilidad y controles.
+- `prompts/B4.md`: mantenimiento, métricas y documentación.
+
+El archivo `prompts/contrato-prompts.md` conserva contenido
+correspondiente al registro inicial del proyecto.
+
+Cada registro documenta los objetivos de la interacción,
+la etapa del SDLC, los resultados obtenidos y las decisiones
+o verificaciones realizadas por el equipo.
+
+## Alcance de la evidencia
+
+Las fechas del historial Git corresponden a la incorporación
+o modificación de los archivos en el repositorio.
+
+No deben interpretarse automáticamente como las fechas
+originales de todas las conversaciones con el asistente.
+
+Cuando se dispone de conversaciones o exportaciones originales,
+estas complementan la trazabilidad del registro.

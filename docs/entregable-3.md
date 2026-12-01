@@ -603,3 +603,25 @@ exclusivamente mediante el color.
 
 Esta organización facilita el mantenimiento y evita
 modificaciones independientes de las paletas.
+
+
+## Validación final del estado vacío
+
+El simulador permite seleccionar explícitamente un estado
+sin selección en sus controles de día, horario, hub y destino.
+
+Cuando no existe una selección válida:
+
+1. El componente evita calcular una recomendación.
+2. Se eliminan los resultados del escenario anterior.
+3. Se informa al usuario sobre la ausencia de datos.
+4. El componente comunica el estado a Streamlit.
+5. `app.py` detiene el procesamiento mediante `st.stop()`.
+6. El usuario puede modificar sus controles para recuperar
+   el escenario y continuar con el análisis.
+
+### Evidencias
+
+![Estado vacío](Evidencias/filtros-vacios.png)
+
+![Recuperación del escenario](Evidencias/filtros-recuperados.png)
