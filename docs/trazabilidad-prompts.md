@@ -86,3 +86,36 @@ las interacciones con inteligencia artificial.
 
 El historial Git y las conversaciones originales disponibles
 constituyen evidencias complementarias del desarrollo.
+
+## Validación final de integridad y trazabilidad
+
+Fecha de verificación: 30 de noviembre de 2026.
+
+Se comprobó la integridad de los registros mediante SHA256.
+
+| Archivo | Resultado |
+|---|---|
+| prompts/B1.md | Verificado |
+| prompts/contrato-prompts.md | Verificado |
+| prompts/B2.md | Historial Git disponible |
+| prompts/B3.md | Historial Git disponible |
+| prompts/B4.md | Historial Git disponible |
+
+Los archivos B1.md y contrato-prompts.md presentan el mismo
+hash SHA256:
+
+75170B9543DF30BBE3EE7317F76AB00831CE781755D52BB71CF4C4D134A3C3AC
+
+Esto confirma que ambos archivos conservan exactamente
+el mismo contenido.
+
+Los registros se complementan con el historial de commits,
+las decisiones documentadas, las modificaciones realizadas
+y las pruebas del producto.
+
+Las fechas de Git representan la incorporación de los
+archivos al repositorio y no necesariamente la fecha
+original de cada conversación.
+
+Esta limitación se declara para mantener la transparencia
+y evitar atribuir fechas que no puedan comprobarse.

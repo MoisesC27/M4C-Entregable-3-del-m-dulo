@@ -93,3 +93,38 @@ separadas de las métricas de publicación de Streamlit.
 No se atribuyen despliegues efectivos ni tiempos de
 restauración de producción a eventos que únicamente
 corresponden a integración continua o documentación.
+
+## Comprobación final de disponibilidad de Streamlit
+
+Aplicación:
+https://airlincoln-entregable3.streamlit.app/
+
+Fecha de medición: 30 de noviembre de 2026.
+
+| Indicador | Resultado |
+|---|---|
+| Solicitudes HTTP realizadas | 5 |
+| Solicitudes exitosas | [RESULTADO]/5 |
+| Tiempo promedio de respuesta HTTP | [RESULTADO] segundos |
+| Commit local de referencia | [COMMIT] |
+
+### Interpretación
+
+Esta medición permite comprobar la disponibilidad HTTP
+de la aplicación publicada durante la revisión final.
+
+Complementa las pruebas funcionales realizadas desde el
+navegador y las validaciones de GitHub Actions.
+
+### Alcance
+
+El tiempo de respuesta HTTP no equivale al tiempo de
+carga completa del dashboard ni al tiempo de despliegue.
+
+Las métricas históricas del pipeline se obtuvieron de
+GitHub Actions, mientras que las publicaciones de
+documentación corresponden a GitHub Pages.
+
+No se dispone de un historial completo de los tiempos
+de despliegue efectivo de Streamlit Community Cloud,
+por lo que estos valores no se estiman ni se inventan.
