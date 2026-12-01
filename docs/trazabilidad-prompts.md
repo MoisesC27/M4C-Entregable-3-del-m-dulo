@@ -65,3 +65,24 @@ originales de todas las conversaciones con el asistente.
 
 Cuando se dispone de conversaciones o exportaciones originales,
 estas complementan la trazabilidad del registro.
+
+
+## Evidencias complementarias del desarrollo
+
+Durante noviembre se realizaron actividades de construcción,
+pruebas, despliegue y mantenimiento relacionadas con AIRLINCOLN.
+
+| Fecha | Actividad | Etapa SDLC |
+|---|---|---|
+| 09/11/2026 | Configuración y ejecución local de Streamlit | Build |
+| 16/11/2026 | Revisión de mejoras, validaciones y documentación | Build / Test |
+| 24/11/2026 | Pruebas de publicación y acceso público | Deploy |
+| 25/11/2026 | Integración y documentación del producto | Build / Test |
+| 30/11/2026 | Validaciones finales, métricas y mantenimiento | Maintain |
+
+Las fechas de incorporación de los archivos al repositorio
+no necesariamente coinciden con las fechas originales de
+las interacciones con inteligencia artificial.
+
+El historial Git y las conversaciones originales disponibles
+constituyen evidencias complementarias del desarrollo.

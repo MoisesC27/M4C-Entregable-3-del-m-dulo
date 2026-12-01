@@ -623,3 +623,7 @@ Cuando no existe una selección válida:
 ### Evidencias
 
 
+
+![Estado vacio de los filtros](Evidencias/filtros-vacios.png)
+
+![Recuperacion del escenario](Evidencias/filtros-recuperados.png)

@@ -72,3 +72,24 @@ de los cálculos de tiempo de publicación.
 
 La medición del despliegue efectivo de Streamlit requiere
 registros adicionales de publicación de dicha plataforma.
+
+
+## Verificación del despliegue de Streamlit
+
+Aplicación publicada:
+https://airlincoln-entregable3.streamlit.app/
+
+| Indicador | Evidencia |
+|---|---|
+| Disponibilidad de la aplicación | Acceso comprobado desde el navegador |
+| Repositorio de origen | Rama main |
+| Commit desplegado | Pendiente de comprobar |
+| Fecha y hora de despliegue | Según registro de Streamlit |
+| Tiempo de commit a despliegue | Según timestamps comprobados |
+
+Las métricas de GitHub Actions y GitHub Pages se mantienen
+separadas de las métricas de publicación de Streamlit.
+
+No se atribuyen despliegues efectivos ni tiempos de
+restauración de producción a eventos que únicamente
+corresponden a integración continua o documentación.
