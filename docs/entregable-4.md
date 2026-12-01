@@ -495,3 +495,52 @@ obtuvieron resultados satisfactorios:
 La publicación permite consultar los objetivos, contratos,
 investigaciones, métricas y evidencias del producto desde
 un sitio web independiente de Streamlit.
+
+
+## Anexo: verificación de la tabla declarada
+
+Fecha de verificación: 30 de noviembre de 2026.
+
+Se comprobó visualmente la revisión de tipos y el contrato de
+datos en la aplicación publicada en Streamlit.
+
+El archivo Excel analizado presentó 18 de 18 columnas correctas,
+10,000 registros válidos y cero registros excluidos.
+
+La tabla del contrato permite consultar el nombre, tipo, unidad,
+origen y significado de los valores vacíos de cada variable.
+
+### Evidencias visuales
+
+![Tabla declarada](Evidencias/tabla-declarada.png)
+
+![Tabla declarada en Laura](Evidencias/tabla-declarada-laura.png)
+
+
+## Anexo: validación del estado vacío
+
+Fecha de verificación: 30 de noviembre de 2026.
+
+Se comprobó el comportamiento de la aplicación cuando
+no existe un documento seleccionado.
+
+La aplicación muestra un mensaje que solicita seleccionar
+un archivo Excel o CSV, o utilizar el archivo de ejemplo.
+
+La ejecución se detiene mediante `st.stop()` en app.py,
+evitando generar indicadores, predicciones o gráficas
+sin datos válidos.
+
+También se verificó la existencia de controles que detienen
+la ejecución cuando el archivo no cumple el contrato.
+
+### Evidencia visual
+
+![Estado vacío](Evidencias/estado-vacio.png)
+
+### Evidencia de implementación
+
+- `app.py`: mensaje de orientación y detención de ejecución.
+- `app.py`: validación del contrato de datos.
+- `app.py`: declaración del orden de columnas mediante column_order.
+- `app.py`: ocultamiento del índice mediante hide_index=True.
