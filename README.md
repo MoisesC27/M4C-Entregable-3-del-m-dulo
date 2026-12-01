@@ -1,177 +1,394 @@
+
 https://airlincoln-entregable3.streamlit.app/
 
-# Air Lincoln · Inteligencia de No-show (Streamlit)
+# Air Lincoln · Inteligencia de No-Show (Streamlit)
+
+**Equipo 4 | Proyecto final del módulo**
+
+## Descripción del producto
+
+AIRLINCOLN es un dashboard interactivo que utiliza análisis de datos,
+modelos de aprendizaje automático y simulación de escenarios para
+apoyar decisiones relacionadas con el No-Show y la sobreventa de vuelos.
+
+El producto considera tres perfiles:
+
+- **Laura:** planificación y estrategias de sobreventa.
+- **Armando:** experiencia del pasajero y acciones preventivas.
+- **Anna:** operación, calidad de datos y evaluación de modelos.
+
+## Recursos principales
+
+| Recurso | Enlace |
+|---|---|
+| Dashboard publicado | [Streamlit](https://airlincoln-entregable3.streamlit.app/) |
+| Documentación viva | [GitHub Pages](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/) |
+| Documento final | [Entregable 4](docs/entregable-4.md) |
+| Validaciones automatizadas | [GitHub Actions](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions) |
+
+## Resultados principales
+
+### Línea base histórica
+
+| Indicador | Resultado |
+|---|---:|
+| Registros históricos | 10,000 |
+| Clientes únicos | 9,994 |
+| Registros con No-Show | 998 |
+| Registros con asistencia | 9,002 |
+| Tasa histórica de No-Show | 9.98% |
+| Columnas numéricas validadas | 16 |
+
+### Resultados del escenario simulado
+
+| Indicador | Resultado |
+|---|---:|
+| Capacidad de referencia | 180 asientos |
+| Boletos adicionales recomendados | 14 |
+| Costo esperado sin sobreventa | $44,910.00 MXN |
+| Costo esperado con sobreventa | $15,327.37 MXN |
+| Ahorro esperado | $29,582.63 MXN |
+| Reducción de asientos vacíos | 69.22% |
+| Probabilidad de negar abordaje | 7.66% |
+
+Los resultados anteriores corresponden a una simulación bajo los
+supuestos documentados en el Entregable 4. No representan ahorros
+financieros reales ni resultados operativos de una aerolínea.
 
 ## Ejecutar en Visual Studio Code (Windows)
 
-En la terminal, dentro de esta carpeta:
+En la terminal, dentro de la carpeta del proyecto:
 
 ```powershell
-python -m venv .venv                                   # solo la primera vez (omitir si .venv ya existe)
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m streamlit run app.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-La primera carga entrena los 5 modelos (≈20 s); después queda en caché.
+La creación del entorno virtual solamente es necesaria la primera vez.
 
-Pruebas de cálculo: `.venv\Scripts\python.exe -m pip install pytest` y luego `.venv\Scripts\python.exe -m pytest -q`
+La primera carga puede requerir tiempo adicional debido al
+entrenamiento de los modelos. Las cargas posteriores aprovechan
+los mecanismos de caché de la aplicación.
 
-## Estructura
+## Estructura del repositorio
 
-| Carpeta | Contenido |
+| Archivo o carpeta | Contenido |
 |---|---|
-| `app.py` | Entrada: encabezado global, selector de perfil y manejo de errores |
-| `core/` | Datos, modelos, simulador de sobreventa, calidad, reglas de intervención, seguridad y textos |
-| `ui/` | Tema oscuro, componentes, gráficas Plotly y estado de sesión |
-| `views/` | Laura, Armando, Anna y Acerca del producto |
-| `data/` | `AIRLINCOLNDATA2.csv` (y opcionalmente `particion.csv` con la partición oficial) |
-| `tests/` | Pruebas de consistencia numérica |
+| `app.py` | Aplicación principal, navegación y manejo de estados |
+| `core/` | Datos, modelos, simulación, calidad y seguridad |
+| `ui/` | Componentes visuales, gráficas, estilos y estado |
+| `views/` | Vistas de Laura, Armando, Anna y descripción del producto |
+| `data/` | Dataset y archivos de referencia |
+| `tests/` | Pruebas automatizadas |
+| `scripts/` | Validación, contraste, métricas y documentación |
+| `docs/` | Documentación de los entregables y evidencias |
+| `investigacion/` | Investigaciones del módulo |
+| `prompts/` | Registros de uso de inteligencia artificial |
+| `ideas/` | Propuestas individuales y compromisos de mantenimiento |
+| `.github/workflows/` | Automatización de validaciones y publicación |
+| `.streamlit/` | Configuración de Streamlit |
+| `mkdocs.yml` | Configuración de documentación viva |
+| `negocio.md` | Objetivo y línea base cuantitativa |
+| `contrato-datos.md` | Contrato y reglas de calidad de datos |
+| `contrato-prompt.md` | Contrato del prompt |
+| `graficas.md` | Fichas metodológicas de visualizaciones |
+| `acceso.md` | Matriz y reglas de acceso |
 
-## Inicio de sesión (opcional)
+## Autenticación y control de acceso
 
-Sin configuración la app funciona como vista pública (solo agregados). Para activar OIDC, roles y seudónimos,
-copia `.streamlit/secrets.toml.example` como `.streamlit/secrets.toml` y complétalo. En Streamlit Community Cloud,
-pega el contenido en *Settings → Secrets*.
+La aplicación contempla perfiles diferenciados para Laura,
+Armando y Anna.
 
-## Pipeline de validación de datos (Entregable 2)
+La configuración de usuarios se realiza mediante Streamlit Secrets.
 
-En cada push y pull request, GitHub Actions (`.github/workflows/validar-datos.yml`):
-1. valida `data/AIRLINCOLNDATA2.csv` contra el contrato (`python scripts/validar_datos.py`);
-2. corre las pruebas (`python -m pytest -q`).
+Para configurar usuarios localmente, consultar:
 
-Si el dato se rompe (texto en una columna numérica, código fuera de rango, columna faltante, variable derivada incoherente), la corrida queda en rojo y el cambio se detiene. El contrato está en [`contrato-datos.md`](contrato-datos.md).
+- `.streamlit/secrets.toml.example`
+- `scripts/crear_usuario.py`
+- `core/auth.py`
+- `acceso.md`
 
-### Evidencia de validación y corrección del pipeline
+Las contraseñas se protegen mediante PBKDF2-SHA256.
 
-**Validación automática WCAG**
+Los secretos se mantienen fuera del control de versiones.
 
-Se implementó un workflow de GitHub Actions para verificar los contrastes de color del dashboard.
+La modificación del umbral oficial está reservada al perfil de Anna.
+Las pruebas automatizadas comprueban que los usuarios no autorizados
+no pueden modificarlo.
 
-La primera ejecución presentó un error de configuración: `No event triggers defined in on`. El workflow fue corregido y las ejecuciones posteriores finalizaron correctamente.
+## Entregable 1 — Planeación y diseño
 
-**Ejecución aprobada:**
-[Ver GitHub Actions WCAG #8](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/45736483277)
+- [Objetivo de negocio](negocio.md)
+- [Contrato del prompt](contrato-prompt.md)
+- [Fichas de visualizaciones](graficas.md)
+- [Cierre de observaciones](docs/cierre-observaciones.md)
+- [Registro de prompts B1](prompts/B1.md)
 
-**Error inicial de configuración:**
-[Ver GitHub Actions WCAG #1](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/45721594481)
+Se documenta el objetivo cuantitativo del producto, la línea base,
+los perfiles de usuario y las decisiones de negocio que facilita
+cada visualización.
 
-**Validación de datos**
+## Entregable 2 — Datos e integración continua
 
-El proyecto incluye validaciones de estructura, tipos de datos y valores antes de utilizar los archivos en el dashboard.
+- [Contrato de datos](contrato-datos.md)
+- [Investigación del SDLC](investigacion/00-sdlc-genai.md)
+- [Registro de prompts B2](prompts/B2.md)
+- [Ideas individuales](ideas/)
 
-Se documentó un caso de prueba que consiste en cambiar un valor `0` por el texto `abc` en la columna `No_Show`, utilizando la rama `prueba-dato-roto`.
+### Pipeline de validación de datos
 
-Aunque se describió el procedimiento, todavía no se ha verificado en este repositorio una ejecución fallida específica que demuestre el rechazo automático de ese dato.
+En cada push y pull request, GitHub Actions ejecuta el workflow
+`.github/workflows/validar-datos.yml`.
 
-**Conclusión:** La validación automatizada de contraste WCAG tiene ejecuciones aprobadas. La evidencia de rechazo de datos incorrectos mediante GitHub Actions queda pendiente de verificación.
+El workflow:
 
+1. Valida `data/AIRLINCOLNDATA2.csv` contra el contrato de datos.
+2. Comprueba los tipos y las reglas de calidad.
+3. Ejecuta las pruebas automatizadas del proyecto.
+4. Reporta un fallo cuando el dataset no cumple las condiciones.
 
-**Conclusión:** El pipeline de contraste WCAG cuenta con ejecuciones aprobadas. La evidencia de rechazo automático de datos incorrectos queda pendiente de verificación.
+### Evidencia de validación positiva y negativa
 
-Cómo se rompió a propósito:
-1. Rama `prueba-dato-roto`: en la fila 6 del CSV, `No_Show` se cambió de `0` a `abc`.
-2. Push → la acción falló con «No_Show: 1 valores con texto en una columna numérica».
-3. Se borró la rama; `main` sigue en verde.
+Fecha: 30 de noviembre de 2026.
 
-## Evidencia de validación del contrato de datos
-
-Fecha de verificación: 30 de noviembre de 2026.
-
-Para comprobar que el pipeline detecta modificaciones incorrectas
-en el dataset, se realizó una prueba controlada en la rama
-`prueba-dato-roto-e4`, sin modificar la rama principal.
+La prueba negativa se realizó en la rama independiente
+`prueba-dato-roto-e4`.
 
 | Prueba | Commit | Resultado | Duración |
-|---|---|---|---|
+|---|---|---|---:|
 | Validación del dataset original | `30f889f` | Correcto | 39 s |
 | Introducción intencional de texto en No_Show | `06f3323` | Fallo esperado | 39 s |
 | Restauración del dataset original | `cec31f5` | Correcto | 55 s |
 
-### Resultado de la prueba negativa
+Se sustituyó un valor numérico de la columna `No_Show` por
+`ERROR_PRUEBA`.
 
-Se sustituyó un valor numérico de la columna No_Show por
-ERROR_PRUEBA.
+El pipeline detectó:
 
-El pipeline detectó correctamente:
-
-- Una columna numérica con un valor de texto incorrecto.
+- Un valor de texto en una columna numérica.
 - Un registro inválido.
 - 9,999 registros válidos durante la prueba.
 - Incumplimiento del contrato de datos.
 
-Después de restaurar el archivo original, el pipeline volvió
+Después de restaurar el dataset original, el pipeline volvió
 a aprobar la validación.
 
-La prueba se realizó en una rama independiente que no fue
-integrada a main.
+### Evidencias directas
 
-Historial de ejecuciones:
-https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions
+- [Corrida roja del contrato](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772)
+- [Corrida verde de restauración](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192)
 
-Esta evidencia demuestra que el pipeline detecta datos incorrectos
-y produce un resultado fallido en lugar de aprobarlos silenciosamente.
+Las modificaciones incorrectas no se integraron a `main`.
 
-### Ligas directas de validacion
+## Entregable 3 — Diseño, accesibilidad y seguridad
 
-- Corrida roja: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46533973772
-- Corrida verde: https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46534083192
+- [Documentación del Entregable 3](docs/entregable-3.md)
+- [Investigación de jerarquía visual](investigacion/01-jerarquia.md)
+- [Investigación de acceso y accesibilidad](investigacion/03-acceso-y-accesibilidad.md)
+- [Matriz de acceso](acceso.md)
+- [Registro de prompts B3](prompts/B3.md)
 
+### Características del producto
 
-## Documentación viva — Entregable 4
+- Preguntas de negocio documentadas para las visualizaciones.
+- Jerarquía visual orientada a decisiones.
+- Indicadores textuales y símbolos de riesgo.
+- Controles interactivos.
+- Tabla declarada con procedencia de columnas.
+- Manejo del estado vacío.
+- Diferenciación de perfiles.
+- Validación automatizada de contraste.
+- Pruebas de autorización.
 
-Sitio de documentación:
+### Validación de contraste WCAG
 
-https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/
+El workflow `.github/workflows/contraste.yml` ejecuta
+`scripts/verificar_contraste.py`.
 
-La documentación se genera automáticamente mediante
-MkDocs y GitHub Actions a partir de los archivos del
-repositorio.
+La verificación utiliza los umbrales de contraste correspondientes
+a los elementos configurados:
 
-### Recursos del proyecto
+- 4.5:1 para texto normal.
+- 3:1 para texto grande y componentes no textuales aplicables.
 
-- [Entregable 4](docs/entregable-4.md)
-- [Objetivo de negocio](negocio.md)
-- [Contrato de datos](contrato-datos.md)
-- [Fichas de visualizaciones](graficas.md)
-- [Control de acceso](acceso.md)
-- [Investigación de métricas](investigacion/04-metricas.md)
-- [Registro de prompts B4](prompts/B4.md)
+Se comprobaron 40 combinaciones de contraste configuradas.
 
-### Evidencias de contraste WCAG
+También se realizó una prueba negativa en la rama
+`prueba-contraste-e4`, introduciendo intencionalmente colores
+con contraste insuficiente.
+
+| Prueba | Commit | Resultado |
+|---|---|---|
+| Contraste incorrecto | `936ee8d` | Fallo esperado |
+| Restauración de la paleta | `788ab4d` | Correcto |
+
+### Evidencias de contraste
 
 - [Corrida roja intencional](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536530252)
 - [Corrida verde de restauración](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536543479)
 - [Validación de la rama principal](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46536483494)
 
+Estas pruebas comprueban las combinaciones configuradas y no
+constituyen por sí mismas una auditoría integral de accesibilidad.
+
+## Entregable 4 — Métricas y mantenimiento
+
+- [Documento final del Entregable 4](docs/entregable-4.md)
+- [Investigación de métricas](investigacion/04-metricas.md)
+- [Registro de prompts B4](prompts/B4.md)
+- [Documentación viva publicada](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/)
+
+El documento final incluye:
+
+1. Métricas del producto frente a la línea base.
+2. Métricas del pipeline y mantenimiento.
+3. Evolución del mockup al producto mediante Design Thinking.
+4. Análisis del uso de inteligencia artificial por etapa del SDLC.
+5. Guía de calificación y evidencias.
+6. Documentación viva y publicación automatizada.
+
+### Métricas del pipeline
+
+Ventana de observación: 25 al 30 de noviembre de 2026.
+
+| Indicador | Resultado al corte |
+|---|---:|
+| Ejecuciones registradas | 41 |
+| Ejecuciones exitosas | 38 |
+| Ejecuciones fallidas | 3 |
+| Fallos intencionales | 2 |
+| Tasa de éxito de ejecuciones | 92.68% |
+| Tasa de fallo de ejecuciones | 7.32% |
+| Primera publicación automatizada de documentación | 33 segundos |
+
+Las cifras corresponden al corte de medición establecido en el
+Entregable 4, no a un contador actualizado en tiempo real.
+
+Las ejecuciones de integración continua se distinguen de los
+despliegues efectivos. Los fallos intencionales no representan
+incidentes reales de producción.
+
+Las limitaciones y el procedimiento de medición se documentan
+en el Entregable 4.
+
+## Documentación viva
+
+El sitio de documentación se genera mediante MkDocs, Python,
+GitHub Actions y GitHub Pages.
+
+Cada modificación publicada en la rama `main` activa el workflow
+de construcción y publicación de documentación.
+
+### Evidencia de publicación
+
+- Commit: `bd8da3c`.
+- Fecha: 30 de noviembre de 2026.
+- Duración del workflow: 33 segundos.
+- Resultado: exitoso.
+
+[Corrida exitosa de publicación](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46539545549)
+
+[Consultar documentación pública](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/)
+
 ### Generar documentación localmente
 
-```bash
-python -m pip install mkdocs mkdocs-material
-python scripts/generar_docs.py
-python -m mkdocs build
-python -m mkdocs serve
+```powershell
+.\.venv\Scripts\python.exe -m pip install mkdocs mkdocs-material
+.\.venv\Scripts\python.exe scripts/generar_docs.py
+.\.venv\Scripts\python.exe -m mkdocs build
+.\.venv\Scripts\python.exe -m mkdocs serve
 ```
 
-### Reproducir métricas de producto
+## Reproducir las validaciones
 
-```bash
-python scripts/metricas_producto.py
+### Instalar las herramientas de pruebas
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest
 ```
 
-## Evidencia de publicación de documentación viva
+### Validar el contrato de datos
 
-Fecha: 30 de noviembre de 2026.
+```powershell
+.\.venv\Scripts\python.exe scripts/validar_datos.py data/AIRLINCOLNDATA2.csv
+```
 
-- [Sitio de documentación publicado](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/)
-- [Workflow exitoso de publicación](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions/runs/46539545549)
-- [Documento final del Entregable 4](docs/entregable-4.md)
+### Ejecutar las pruebas automatizadas
 
-La primera publicación automatizada se completó en
-33 segundos mediante GitHub Actions.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
-Al corte de la medición se registraron 41 ejecuciones,
-38 exitosas y 3 fallidas, incluyendo dos pruebas
-negativas intencionales.
+### Verificar contraste
 
-El sitio de documentación se actualiza automáticamente
-cuando se publican cambios en la rama main.
+```powershell
+.\.venv\Scripts\python.exe scripts/verificar_contraste.py
+```
+
+### Reproducir métricas del producto
+
+```powershell
+.\.venv\Scripts\python.exe scripts/metricas_producto.py
+```
+
+### Resultados técnicos comprobados
+
+| Validación | Resultado |
+|---|---:|
+| Registros válidos | 10,000 |
+| Columnas numéricas aprobadas | 16 |
+| Pruebas automatizadas aprobadas | 26 |
+| Pruebas específicas de autorización | 6 |
+| Combinaciones de contraste aprobadas | 40 |
+| Fichas de visualizaciones | 12 |
+
+## Equipo 4 — Integrantes
+
+| Integrante | Propuesta individual |
+|---|---|
+| Moisés Castillo Chávez | [Trazabilidad e integración](ideas/A01666921.md) |
+| Emiliano Espinoza Machuca | [Incertidumbre estadística](ideas/A01660117.md) |
+| Antonio Meneses Cruz | [Monitoreo del modelo](ideas/A01660489.md) |
+| Juan José Motta Acosta | [Priorización de acciones preventivas](ideas/A01664840.md) |
+| Lizeth Jaqueline Balderas Sánchez | [Comparación visual de escenarios](ideas/A01752246.md) |
+| Ana Lucía Cadena Castellanos | [Calidad de datos](ideas/A01659121.md) |
+
+Las propuestas individuales se complementan con los compromisos
+de mantenimiento y las contribuciones auténticas registradas
+en el historial del repositorio.
+
+## Uso responsable de inteligencia artificial
+
+La inteligencia artificial se utilizó como herramienta de apoyo
+durante la planeación, diseño, implementación, pruebas, revisión,
+documentación y mantenimiento del proyecto.
+
+Las decisiones de negocio y la validación de los resultados
+requieren revisión humana.
+
+Los registros del proceso se encuentran en:
+
+- [B1](prompts/B1.md)
+- [B2](prompts/B2.md)
+- [B3](prompts/B3.md)
+- [B4](prompts/B4.md)
+
+## Conclusión
+
+AIRLINCOLN integra análisis de datos, modelos predictivos,
+simulación de sobreventa, accesibilidad y controles automatizados
+en un producto orientado a decisiones de negocio.
+
+Las pruebas positivas y negativas del contrato de datos y del
+contraste WCAG fueron comprobadas mediante GitHub Actions.
+
+La documentación viva permite consultar los resultados,
+reproducir las validaciones y mantener la trazabilidad del proyecto.
+
+Las pruebas negativas se realizaron en ramas independientes,
+conservando la estabilidad de la rama principal.
+
+El producto constituye una herramienta académica de apoyo
+a decisiones. Sus resultados simulados no sustituyen la
+validación operativa con datos reales.
