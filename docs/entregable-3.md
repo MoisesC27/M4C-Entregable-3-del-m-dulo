@@ -622,6 +622,4 @@ Cuando no existe una selección válida:
 
 ### Evidencias
 
-![Estado vacío](Evidencias/filtros-vacios.png)
 
-![Recuperación del escenario](Evidencias/filtros-recuperados.png)

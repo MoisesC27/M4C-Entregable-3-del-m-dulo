@@ -85,3 +85,25 @@ if origen.exists():
     print("Evidencias visuales copiadas correctamente.")
 else:
     raise FileNotFoundError("No se encontro la carpeta de evidencias.")
+
+# REPORTES FINALES ADICIONALES
+import shutil as _shutil
+from pathlib import Path as _Path
+
+_root = _Path(__file__).resolve().parents[1]
+_source = _root / "docs"
+_target = _root / "docs_site"
+
+_target.mkdir(parents=True, exist_ok=True)
+
+for _name in [
+    "trazabilidad-prompts.md",
+    "metricas-pipeline-final.md"
+]:
+    if (_source / _name).is_file():
+        _shutil.copy2(
+            _source / _name,
+            _target / _name
+        )
+
+print("Reportes finales copiados correctamente.")
