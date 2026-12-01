@@ -70,3 +70,18 @@ mediante GitHub Actions y MkDocs.
 )
 
 print("Documentacion generada correctamente.")
+
+# Copiar evidencias visuales al sitio de documentacion
+from pathlib import Path
+import shutil
+
+raiz = Path(__file__).resolve().parents[1]
+
+origen = raiz / "docs" / "Evidencias"
+destino = raiz / "docs_site" / "Evidencias"
+
+if origen.exists():
+    shutil.copytree(origen, destino, dirs_exist_ok=True)
+    print("Evidencias visuales copiadas correctamente.")
+else:
+    raise FileNotFoundError("No se encontro la carpeta de evidencias.")
