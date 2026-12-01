@@ -236,7 +236,7 @@ La frecuencia de vigilancia queda establecida de manera explícita:
 
 Anna revisa la calidad del dato, las alertas, el desempeño del modelo y las condiciones necesarias para aceptar o bloquear el uso de las predicciones.
 
-El umbral recomendado de alerta es 0.80.
+El umbral operativo recomendado de alerta es 0.26, seleccionado mediante el conjunto de validación y evaluado posteriormente en el conjunto de prueba, obteniendo un Recall de 65.00% y una Precision de 61.90%.
 
 Evidencia:
 
@@ -294,7 +294,7 @@ Durante la revisión local del 30 de noviembre se obtuvieron los siguientes resu
 | Contrato de datos | 16 columnas aprobadas |
 | Registros válidos | 10,000 |
 | Registros excluidos | 0 |
-| Pruebas automatizadas | 20 aprobadas |
+| Pruebas automatizadas | 26 aprobadas |
 | Combinaciones de contraste WCAG configuradas | 40 aprobadas |
 
 Estos resultados corresponden a las pruebas ejecutadas localmente. La evidencia de GitHub Actions y de la versión publicada se registra por separado.
