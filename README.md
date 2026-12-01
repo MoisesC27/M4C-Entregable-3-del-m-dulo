@@ -248,29 +248,37 @@ El documento final incluye:
 5. Guía de calificación y evidencias.
 6. Documentación viva y publicación automatizada.
 
+
 ### Métricas del pipeline
 
-Ventana de observación: 25 al 30 de noviembre de 2026.
+Corte histórico de medición: 30 de noviembre de 2026.
 
-| Indicador | Resultado al corte |
+| Indicador | Resultado |
 |---|---:|
-| Ejecuciones registradas | 41 |
-| Ejecuciones exitosas | 38 |
+| Ejecuciones registradas | 65 |
+| Ejecuciones exitosas | 62 |
 | Ejecuciones fallidas | 3 |
 | Fallos intencionales | 2 |
-| Tasa de éxito de ejecuciones | 92.68% |
-| Tasa de fallo de ejecuciones | 7.32% |
-| Primera publicación automatizada de documentación | 33 segundos |
+| Tasa de éxito de ejecuciones | 95.38% |
+| Tasa de fallo de ejecuciones | 4.62% |
+| Publicaciones exitosas de documentación | 9 |
+| Tiempo promedio válido de commit a publicación | 39 segundos |
+| Tiempo promedio de recuperación controlada | 32.5 segundos |
 
-Las cifras corresponden al corte de medición establecido en el
-Entregable 4, no a un contador actualizado en tiempo real.
+Las cifras corresponden a un corte histórico y no a
+un contador actualizado en tiempo real.
 
-Las ejecuciones de integración continua se distinguen de los
-despliegues efectivos. Los fallos intencionales no representan
-incidentes reales de producción.
+El tiempo promedio de commit a publicación se calculó
+sobre dos mediciones válidas. Se descartaron siete
+mediciones por inconsistencias temporales.
 
-Las limitaciones y el procedimiento de medición se documentan
-en el Entregable 4.
+Las publicaciones corresponden a GitHub Pages y las
+fallas registradas a ejecuciones de integración continua,
+no necesariamente a incidentes de producción.
+
+El procedimiento completo se encuentra en
+[Entregable 4](docs/entregable-4.md).
+
 
 ## Documentación viva
 
@@ -392,3 +400,64 @@ conservando la estabilidad de la rama principal.
 El producto constituye una herramienta académica de apoyo
 a decisiones. Sus resultados simulados no sustituyen la
 validación operativa con datos reales.
+
+
+## Resultados finales y cumplimiento de objetivos
+
+Fecha de validación: 30 de noviembre de 2026.
+
+### Desempeño del modelo predictivo
+
+El modelo seleccionado fue Regresión Logística.
+Se optimizó el umbral operativo utilizando el conjunto
+de validación y se evaluó posteriormente en prueba.
+
+| Indicador | Meta | Resultado | Cumplimiento |
+|---|---:|---:|---|
+| Recall | ≥60% | 65.00% | Cumple |
+| Precision | ≥55% | 61.90% | Cumple |
+| F1 Score | Maximizar | 63.41% | Resultado obtenido |
+| Umbral operativo | Optimizado | 26% | Implementado |
+| Reducción simulada de asientos vacíos | ≥20% | 69.22% | Cumple |
+| Riesgo de negar abordaje en escenario de referencia | ≤10% | 7.66% | Cumple |
+
+### Validación del simulador de sobreventa
+
+Se incorporó una restricción máxima del 10% de riesgo
+en las recomendaciones del simulador.
+
+| Indicador | Antes | Después |
+|---|---:|---:|
+| Boletos adicionales | 30 | 28 |
+| Riesgo de negar abordaje | 15.9% | 7.0% |
+| Ahorro esperado | $58,840 MXN | $57,350 MXN |
+
+Los resultados corresponden a escenarios simulados
+y no representan resultados financieros reales.
+
+![Simulador con riesgo controlado](docs/Evidencias/sobreventa-riesgo-controlado.png)
+
+### Reproducir las métricas de alertas
+
+```powershell
+.\.venv\Scripts\python.exe scripts/metricas_alertas.py
+```
+
+### Validaciones finales del producto
+
+- 10,000 registros válidos.
+- 26 pruebas automatizadas aprobadas.
+- 40 combinaciones de contraste WCAG aprobadas.
+- Tres workflows de GitHub Actions exitosos.
+- Documentación viva publicada automáticamente.
+- Acceso comprobado desde otra computadora.
+- Funcionamiento de los tres perfiles del dashboard.
+- Evidencias de accesibilidad y manejo del estado vacío.
+
+### Documentación y trazabilidad
+
+- [Entregable 4](docs/entregable-4.md)
+- [Investigación de métricas](investigacion/04-metricas.md)
+- [Cierre de retroalimentaciones](docs/cierre-observaciones.md)
+- [Documentación viva](https://moisesc27.github.io/M4C-Entregable-3-del-m-dulo/)
+- [GitHub Actions](https://github.com/MoisesC27/M4C-Entregable-3-del-m-dulo/actions)
