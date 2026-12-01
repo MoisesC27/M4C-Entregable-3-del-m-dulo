@@ -236,6 +236,10 @@ def dashboard() -> None:
     value = dashboard_component(data=payload, height=alto, key=f"dash_{sha[:12]}_{user}", default=None)
 
     # Anna movió el control: se guarda como umbral oficial para todos los usuarios.
+    if user == "laura" and isinstance(value, dict) and value.get("filtro_vacio") is True:
+        st.warning("Nada seleccionado o sin pasajeros. Modifica los filtros para continuar.")
+        st.stop()
+
     if value and isinstance(value, dict) and "umbral" in value and value.get("t") != ss.get("last_thr_event"):
         ss.last_thr_event = value.get("t")
         new = round(float(value["umbral"]), 2)

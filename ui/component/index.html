@@ -441,6 +441,9 @@ function show() {
   document.querySelectorAll('.user').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.user === state.user)));
   document.querySelectorAll('.sub').forEach((b) => { b.hidden = b.dataset.for !== state.user; b.setAttribute('aria-selected', String(b.dataset.sec === state.sec[state.user])); });
   const cur = state.sec[state.user];
+  if (cur !== 'sim' && window.ALSetFilterEmpty) {
+    window.ALSetFilterEmpty(false);
+  }
   document.querySelectorAll('section.panel').forEach((s) => { s.hidden = s.dataset.sec !== cur; });
   requestAnimationFrame(() => draws[cur] && draws[cur]());
 }
@@ -454,9 +457,15 @@ window.addEventListener('resize', () => { const c = state.sec[state.user]; draws
 
 /* ---------- LAURA: simulador ---------- */
 const S = { dia: $('#s-dia'), franja: $('#s-franja'), hub: $('#s-hub'), intl: $('#s-intl'), clima: $('#s-clima'), cap: $('#s-cap'), cv: $('#s-cv'), cn: $('#s-cn') };
+[S.dia, S.franja, S.hub, S.intl].forEach((el) => {
+  el.add(new Option('Sin seleccion', ''));
+});
 S.dia.value = '5'; S.franja.value = '3';
 Object.values(S).forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => draws.sim()));
 function simulate() {
+  if ([S.dia, S.franja, S.hub, S.intl].some(el => el.value === '')) {
+    return { n: 0 };
+  }
   const dia = +S.dia.value, fr = +S.franja.value, hub = +S.hub.value, intl = +S.intl.value, clima = S.clima.value;
   const cap = Math.max(20, Math.min(600, Math.round(+S.cap.value || 180))), cv = Math.max(0, +S.cv.value || 0), cn = Math.max(0, +S.cn.value || 0);
   const rows = R.filter((r) => r[7] === dia && r[8] === fr && r[2] === hub && r[10] === intl);
@@ -487,6 +496,7 @@ const best = feasible.length
 }
 draws.sim = () => {
   const s = simulate();
+  if (window.ALSetFilterEmpty) window.ALSetFilterEmpty(!s.n);
   const hero = $('#sim-hero');
   if (!s.n) { setS(hero, 's-warn'); $('#sim-k').textContent = 'Sin datos'; $('#sim-say').textContent = 'Sin pasajeros históricos con esta combinación'; ['#sim-p', '#sim-deny', '#sim-save'].forEach((q) => { $(q).textContent = '—'; }); $('#sim-exp').textContent = ''; $('#sim-chart').replaceChildren(); return; }
   const pn = s.best.pn;
@@ -873,6 +883,15 @@ show();
 (function () {
   const send = (type, extra) => window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, extra || {}), '*');
   let started = false;
+  let lastEmpty = false;
+  window.ALSetFilterEmpty = (empty) => {
+    if (empty === lastEmpty) return;
+    lastEmpty = empty;
+    send('streamlit:setComponentValue', {
+      value: { filtro_vacio: empty, t: Date.now() },
+      dataType: 'json'
+    });
+  };
   window.ALSetThreshold = (v) => send('streamlit:setComponentValue', { value: { umbral: v, t: Date.now() }, dataType: 'json' });
   window.addEventListener('message', (ev) => {
     const d = ev.data;
