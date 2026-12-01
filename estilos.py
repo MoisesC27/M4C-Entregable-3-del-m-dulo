@@ -1,0 +1,48 @@
+"""Fuente central de la paleta de AIRLINCOLN."""
+
+COLORS = {'bg': '#F3F5F8',
+ 'panel': '#FFFFFF',
+ 'soft': '#EEF1F5',
+ 'border': '#DDE2EA',
+ 'text': '#17202C',
+ 'muted': '#5D6878',
+ 'blue': '#2456A6',
+ 'blue_soft': '#E3EBF8',
+ 'green': '#166534',
+ 'green_soft': '#E1F3E8',
+ 'amber': '#8A4B0F',
+ 'amber_soft': '#FBF0DB',
+ 'red': '#A72626',
+ 'red_soft': '#F9E2E2',
+ 'grey': '#697586'}
+
+LIGHT = {'bg': '#f3f5f8',
+ 'panel': '#ffffff',
+ 'fg': '#17202c',
+ 'muted': '#5d6878',
+ 'line': '#dde2ea',
+ 'soft': '#eef1f5',
+ 'accent': '#2456a6',
+ 'accent-soft': '#e3ebf8',
+ 'ok': '#166534',
+ 'ok-soft': '#e1f3e8',
+ 'warn': '#92400e',
+ 'warn-soft': '#fbf0db',
+ 'bad': '#991b1b',
+ 'bad-soft': '#f9e2e2'}
+
+DARK = {'bg': '#11161d',
+ 'panel': '#1a212b',
+ 'fg': '#e8edf3',
+ 'muted': '#98a3b3',
+ 'line': '#2c3542',
+ 'soft': '#222a35',
+ 'accent': '#7aa7f0',
+ 'accent-soft': '#1f2d45',
+ 'ok': '#4cc283',
+ 'ok-soft': '#173326',
+ 'warn': '#e6b04f',
+ 'warn-soft': '#3a2f17',
+ 'bad': '#ef7575',
+ 'bad-soft': '#3d1f22'}
+

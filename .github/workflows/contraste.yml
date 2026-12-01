@@ -20,3 +20,8 @@ jobs:
 
       - name: Verificar contraste
         run: python scripts/verificar_contraste.py
+        
+      - name: Verificar sincronizacion de estilos
+        run: |
+          python scripts/sincronizar_estilos.py
+          git diff --exit-code -- ui/theme.py ui/component/index.html

@@ -580,3 +580,26 @@ del color para comunicar alertas y niveles de riesgo.
 
 Estas pruebas complementan las 40 combinaciones de contraste
 aprobadas mediante el pipeline automatizado WCAG.
+
+
+## Fuente única de la paleta de colores
+
+La fuente central de los colores de AIRLINCOLN se encuentra
+en `estilos.py`.
+
+El archivo contiene las paletas de los componentes Streamlit
+y los temas claro y oscuro del dashboard.
+
+El script `scripts/sincronizar_estilos.py` actualiza las
+definiciones de colores utilizadas por la aplicación.
+
+El pipeline verifica que las paletas se mantengan
+sincronizadas y que las combinaciones configuradas
+cumplan los mínimos de contraste establecidos.
+
+Los colores se acompañan de símbolos y etiquetas
+textuales para evitar comunicar información
+exclusivamente mediante el color.
+
+Esta organización facilita el mantenimiento y evita
+modificaciones independientes de las paletas.
