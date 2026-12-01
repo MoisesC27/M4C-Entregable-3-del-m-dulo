@@ -541,3 +541,42 @@ con usuarios ni una auditoría completa de accesibilidad.
 
 La verificación de contraste WCAG se realiza de manera
 independiente mediante scripts/verificar_contraste.py.
+
+
+## Validación final de la paleta inclusiva
+
+**Fecha:** 30 de noviembre de 2026.
+
+Se realizaron dos pruebas visuales utilizando Chrome DevTools
+sobre la aplicación publicada en Streamlit.
+
+### Protanopía
+
+Se simuló la deficiencia de percepción del color rojo.
+
+![Prueba de protanopía](Evidencias/protanopia.png)
+
+### Deuteranopía
+
+Se simuló la deficiencia de percepción del color verde.
+
+![Prueba de deuteranopía](Evidencias/deuteranopia.png)
+
+### Resultados
+
+En ambas simulaciones se comprobó que los estados de riesgo
+pueden identificarse mediante:
+
+- Etiquetas textuales de riesgo.
+- Símbolos no cromáticos.
+- Porcentajes de probabilidad.
+- Jerarquía visual de los indicadores.
+
+Aunque la percepción de los colores cambia, la información
+principal permanece identificable.
+
+La decisión de diseño consiste en no depender exclusivamente
+del color para comunicar alertas y niveles de riesgo.
+
+Estas pruebas complementan las 40 combinaciones de contraste
+aprobadas mediante el pipeline automatizado WCAG.
