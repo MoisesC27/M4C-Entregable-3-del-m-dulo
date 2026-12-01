@@ -1,5 +1,6 @@
 """Sincroniza las paletas del dashboard desde estilos.py."""
 
+import ast
 import sys
 import re
 from pathlib import Path
@@ -14,18 +15,27 @@ from estilos import COLORS, LIGHT, DARK
 def sincronizar_python():
     ruta = ROOT / "ui/theme.py"
     texto = ruta.read_text(encoding="utf-8")
+    arbol = ast.parse(texto)
+    lineas = texto.splitlines(keepends=True)
 
-    texto, cantidad = re.subn(
-        r"(?ms)^COLORS\s*=\s*\{.*?^\}",
-        lambda _: "COLORS = " + pformat(COLORS, sort_dicts=False),
-        texto,
-        count=1
-    )
+    for nodo in arbol.body:
+        if isinstance(nodo, ast.Assign):
+            if any(
+                isinstance(t, ast.Name) and t.id == "COLORS"
+                for t in nodo.targets
+            ):
+                lineas[nodo.lineno - 1:nodo.end_lineno] = [
+                    "COLORS = " + pformat(
+                        COLORS, sort_dicts=False
+                    ) + "\n"
+                ]
 
-    if cantidad != 1:
-        raise ValueError("No se encontro la paleta Python")
+                ruta.write_text(
+                    "".join(lineas), encoding="utf-8"
+                )
+                return
 
-    ruta.write_text(texto, encoding="utf-8")
+    raise ValueError("No se encontro COLORS en theme.py")
 
 
 def sincronizar_html(ruta):
@@ -33,7 +43,10 @@ def sincronizar_html(ruta):
 
     temas = [
         (r":root\s*\{([^{}]*)\}", LIGHT),
-        (r':root\[data-theme=["\']dark["\']\]\s*\{([^{}]*)\}', DARK),
+        (
+            r':root\[data-theme=["\']dark["\']\]\s*\{([^{}]*)\}',
+            DARK
+        ),
     ]
 
     for patron, colores in temas:
@@ -55,7 +68,9 @@ def sincronizar_html(ruta):
         )
 
         if cantidad != 1:
-            raise ValueError(f"No se encontro el tema en {ruta}")
+            raise ValueError(
+                f"No se encontro el tema en {ruta}"
+            )
 
     ruta.write_text(texto, encoding="utf-8")
 
