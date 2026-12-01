@@ -215,3 +215,44 @@ ante errores controlados.
 
 Los resultados y sus limitaciones se presentan en los
 apartados siguientes.
+
+
+## Medición efectiva de commit a despliegue
+
+Fecha de medición: 30 de noviembre de 2026.
+
+Se consultaron los registros de despliegue de GitHub
+Pages y sus estados exitosos mediante la API de GitHub.
+
+| Indicador | Resultado |
+|---|---:|
+| Despliegues exitosos consultados | 9 |
+| Mediciones válidas | 2 |
+| Mediciones descartadas | 7 |
+| Tiempo mínimo válido | 39 segundos |
+| Tiempo máximo válido | 39 segundos |
+| Tiempo promedio válido | 39 segundos |
+
+### Evidencia por commit
+
+| Commit | Tiempo |
+|---|---:|
+| ac4f83e | 39 segundos |
+| f050fbb | 39 segundos |
+
+Se descartaron siete mediciones debido a inconsistencias
+temporales entre los timestamps de los commits y los
+estados de publicación registrados por GitHub.
+
+El promedio de 39 segundos corresponde exclusivamente
+a las dos mediciones válidas y no representa la totalidad
+de los despliegues del proyecto.
+
+Esta medición corresponde a GitHub Pages y no al
+despliegue de la aplicación en Streamlit Cloud.
+
+### Decisión de mantenimiento
+
+Sincronizar los relojes de los ambientes de desarrollo
+y conservar los timestamps de publicación para mejorar
+la confiabilidad de las mediciones posteriores.

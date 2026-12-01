@@ -56,12 +56,13 @@ def build(
     for r in g.itertuples(index=False):
 
         sim = simulate(
-            float(r.p),
-            int(r.n),
-            cap,
-            cost_empty,
-            cost_deny
-        )
+    float(r.p),
+    int(r.n),
+    cap,
+    cost_empty,
+    cost_deny,
+    max_deny_prob=0.10
+)
 
         best = sim.best
         zero = sim.curve.iloc[0]

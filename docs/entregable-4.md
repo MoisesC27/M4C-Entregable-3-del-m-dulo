@@ -544,3 +544,148 @@ la ejecución cuando el archivo no cumple el contrato.
 - `app.py`: validación del contrato de datos.
 - `app.py`: declaración del orden de columnas mediante column_order.
 - `app.py`: ocultamiento del índice mediante hide_index=True.
+
+
+## Anexo: optimización del umbral de alertas
+
+Fecha: 30 de noviembre de 2026.
+
+El modelo seleccionado fue Regresión Logística.
+
+Se evaluó el comportamiento del modelo sobre 1,000 registros
+del conjunto de prueba, de los cuales 100 correspondieron
+a pasajeros que no se presentaron.
+
+Inicialmente se utilizó un umbral operativo de 0.80.
+Aunque la precisión fue satisfactoria, el recall no alcanzó
+la meta establecida.
+
+### Selección del nuevo umbral
+
+Se evaluaron umbrales entre 0.05 y 0.90 utilizando
+exclusivamente el conjunto de validación.
+
+Se seleccionó el umbral de 0.26 considerando el cumplimiento
+de las metas de recall y precisión, además del F1 Score.
+
+### Resultados en validación
+
+| Indicador | Resultado |
+|---|---:|
+| Umbral seleccionado | 0.26 |
+| Recall | 63.00% |
+| Precision | 61.17% |
+
+### Comparación en el conjunto de prueba
+
+| Indicador | Meta | Umbral 0.80 | Umbral 0.26 |
+|---|---:|---:|---:|
+| Recall | Mínimo 60% | 24.00% | 65.00% |
+| Precision | Mínimo 55% | 82.76% | 61.90% |
+| F1 Score | Maximizar | 37.21% | 63.41% |
+
+### Matriz de confusión con el umbral seleccionado
+
+| Indicador | Cantidad |
+|---|---:|
+| Verdaderos positivos | 65 |
+| Falsos positivos | 40 |
+| Falsos negativos | 35 |
+| Verdaderos negativos | 860 |
+
+### Interpretación de negocio
+
+El nuevo umbral permite identificar una mayor proporción
+de pasajeros con riesgo de no presentarse.
+
+Aunque aumenta la cantidad de falsas alertas, se conserva
+una precisión superior a la meta mínima establecida.
+
+Ambas metas se cumplen en el conjunto de prueba analizado.
+
+La recomendación es utilizar 0.26 como umbral operativo
+inicial y monitorear su comportamiento con datos nuevos.
+
+### Reproducibilidad
+
+Los resultados pueden reproducirse mediante:
+
+    python scripts/metricas_alertas.py
+
+### Limitaciones
+
+Los resultados corresponden al dataset histórico y no
+garantizan el mismo rendimiento en vuelos futuros.
+
+El umbral fue seleccionado con validación y evaluado
+posteriormente en prueba.
+
+
+## Cierre de las métricas de mantenimiento y despliegue
+
+Fecha de medición: 30 de noviembre de 2026.
+
+| Indicador | Resultado |
+|---|---:|
+| Ejecuciones de CI registradas | 65 |
+| Ejecuciones exitosas | 62 |
+| Ejecuciones fallidas | 3 |
+| Tasa de éxito de CI | 95.38% |
+| Tasa de fallo de CI | 4.62% |
+| Fallos intencionales | 2 |
+| Publicaciones exitosas de documentación | 9 |
+| Tiempo promedio válido de commit a publicación | 39 segundos |
+| Recuperación promedio de pruebas controladas | 32.5 segundos |
+
+### Evidencia de despliegue efectivo
+
+| Commit | Tiempo commit a publicación |
+|---|---:|
+| ac4f83e | 39 segundos |
+| f050fbb | 39 segundos |
+
+Se consultaron nueve despliegues de GitHub Pages.
+
+Dos mediciones presentaron intervalos temporales válidos.
+Las siete restantes fueron descartadas debido a
+inconsistencias entre los timestamps.
+
+El promedio corresponde exclusivamente a las dos
+mediciones válidas.
+
+La tasa de fallo corresponde a ejecuciones de integración
+continua y no a incidentes de producción.
+
+La medición de despliegue corresponde a GitHub Pages,
+no a Streamlit Cloud.
+
+### Decisión de mantenimiento
+
+Mantener las validaciones automatizadas, sincronizar
+los relojes de desarrollo, conservar las evidencias
+de publicación y actualizar periódicamente las métricas.
+
+
+## Validación final de la restricción de sobreventa
+
+Se incorporó una restricción máxima del 10% de riesgo
+de negar abordaje en el simulador de Laura.
+
+| Indicador | Antes | Después |
+|---|---:|---:|
+| Boletos adicionales | 30 | 28 |
+| Boletos totales | 210 | 208 |
+| Capacidad del avión | 180 | 180 |
+| Riesgo de negar abordaje | 15.9% | 7.0% |
+| Ahorro esperado | $58,840 | $57,350 |
+| Cumplimiento del límite del 10% | No | Sí |
+
+La nueva recomendación prioriza el equilibrio entre
+el beneficio económico y el riesgo para los pasajeros.
+
+Los resultados corresponden a un escenario simulado,
+no a resultados operativos reales.
+
+### Evidencia visual
+
+![Sobreventa con riesgo controlado](Evidencias/sobreventa-riesgo-controlado.png)

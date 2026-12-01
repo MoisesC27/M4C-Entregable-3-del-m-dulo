@@ -12,7 +12,7 @@ from pathlib import Path
 FILE = Path(__file__).resolve().parents[1] / "data" / "configuracion.json"
 _lock = threading.Lock()
 # Umbral recomendado fijado por el equipo (decisión de negocio, no el óptimo F1 del modelo).
-RECOMMENDED_THRESHOLD = 0.80
+RECOMMENDED_THRESHOLD = 0.26
 
 
 def _read() -> dict:

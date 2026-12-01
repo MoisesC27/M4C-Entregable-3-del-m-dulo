@@ -472,7 +472,17 @@ function simulate() {
     for (let N = 0; N < d.length; N++) { vac += d[N] * Math.max(0, N - k); neg += d[N] * Math.max(0, k - N); if (k > N) pn += d[N]; }
     curve.push({ k, cost: cv * vac + cn * neg, vac, neg, pn });
   }
-  const best = curve.reduce((a, b) => (b.cost < a.cost - 1e-9 ? b : a));
+  const maxRisk = 0.10;
+
+const feasible = curve.filter(
+  (d) => d.pn <= maxRisk + 1e-12
+);
+
+const best = feasible.length
+  ? feasible.reduce((a, b) => (
+      b.cost < a.cost - 1e-9 ? b : a
+    ))
+  : curve[0];
   return { n: rows.length, cap, mean, curve, best };
 }
 draws.sim = () => {
@@ -482,11 +492,11 @@ draws.sim = () => {
   const pn = s.best.pn;
   setS(hero, null);
   $('#sim-k').textContent = s.best.k ? `+${s.best.k} boletos` : 'Sin sobreventa';
-  $('#sim-say').textContent = `${num(s.cap + s.best.k)} boletos para ${num(s.cap)} asientos` + (s.n < 30 ? ` · base: ${s.n} pasajeros históricos` : '');
+  $('#sim-say').textContent = `${num(s.cap + s.best.k)} boletos para ${num(s.cap)} asientos · Riesgo máximo 10%` + (s.n < 30 ? ` · base: ${s.n} pasajeros históricos` : '');
   setS($('#sim-kp'), rateCls(s.mean));
   $('#sim-p').textContent = pct(s.mean);
   $('#sim-exp').textContent = `≈ ${d3.format('.0f')(s.mean * s.cap)} de ${num(s.cap)} asientos quedarían vacíos sin sobreventa`;
-  setS($('#sim-kd'), pn < 0.05 ? 's-ok' : pn <= 0.15 ? 's-warn' : 's-bad');
+  setS($('#sim-kd'), pn < 0.05 ? 's-ok' : pn <= 0.10 ? 's-warn' : 's-bad');
   $('#sim-deny').textContent = pct(pn);
   $('#sim-save').textContent = mxn(Math.max(0, s.curve[0].cost - s.best.cost));
   // gráfica
@@ -495,7 +505,7 @@ draws.sim = () => {
   const y = d3.scaleLinear([0, d3.max(s.curve, (d) => d.cost) * 1.05 || 1], [H - m.b, m.t]).nice();
   // zonas por riesgo de negar abordaje
   const zones = [];
-  s.curve.forEach((d, i) => { const c = d.pn < 0.05 ? 'ok' : d.pn <= 0.15 ? 'warn' : 'bad'; if (!zones.length || zones[zones.length - 1].c !== c) zones.push({ c, a: d.k, b: d.k }); else zones[zones.length - 1].b = d.k; });
+  s.curve.forEach((d, i) => { const c = d.pn < 0.05 ? 'ok' : d.pn <= 0.10 ? 'warn' : 'bad'; if (!zones.length || zones[zones.length - 1].c !== c) zones.push({ c, a: d.k, b: d.k }); else zones[zones.length - 1].b = d.k; });
   zones.forEach((zn) => svg.append('rect').attr('x', x(Math.max(0, zn.a - 0.5))).attr('width', Math.max(0, x(zn.b + 0.5) - x(Math.max(0, zn.a - 0.5)))).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', css('--' + zn.c + '-soft')));
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, W / 70)).tickFormat((d) => '+' + d)).call((g) => g.selectAll('line,path').attr('stroke', css('--line')));
   svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => '$' + d3.format('~s')(v))).call((g) => g.selectAll('line,path').attr('stroke', css('--line')));
